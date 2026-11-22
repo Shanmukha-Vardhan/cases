@@ -21,6 +21,14 @@ A collection of fair-play detective murder mystery games set in **Visakhapatnam 
 
 ---
 
+## 🎙️ Interactive Voice & Case Audiobook Features
+
+* **🔊 Line-by-Line Speech (Click Any Sentence):** Click on *any* sentence, paragraph, clue card, interrogation statement, or timeline entry anywhere on the page to hear it read out loud with active visual highlighting.
+* **🎙️ Persistent Case Overview (Audiobook Mode in Header):** Click **`▶ Play Full Case (All Pages)`** in the sticky header to have the entire case narrated to you continuously in the background—across all tabs and pages—no matter what you are doing on the site (writing notes, inspecting maps, or solving clues).
+* **⚙️ Voice & Speed Controls:** Change narrator voice and playback speed (0.85x, 1.0x, 1.15x, 1.3x) on the fly with automatic persistence.
+
+---
+
 ## 🎮 How to Play
 
 ### In Your Browser:

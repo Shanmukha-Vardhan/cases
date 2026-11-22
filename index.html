@@ -34,15 +34,211 @@
     header {
       background: #ffffff;
       border-bottom: 2px solid var(--accent-red);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 12px 24px;
+    }
+    /* ==================== SPEECH & AUDIO TOUR STYLES ==================== */
+    .sticky-header-container {
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     }
+
+    .audio-tour-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-top: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .tour-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tour-indicator-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+    }
+
+    .tour-pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .tour-pulse-dot.playing {
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+      animation: pulseTourAnim 1.2s infinite;
+    }
+
+    @keyframes pulseTourAnim {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    .tour-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .tour-status-text {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 480px;
+    }
+
+    .tour-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tour-btn {
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+    }
+
+    .tour-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .tour-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tour-btn-play {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .tour-btn-play:hover:not(:disabled) {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .tour-btn-stop {
+      background: #475569;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    .tour-btn-stop:hover {
+      background: #334155;
+    }
+
+    .tour-settings {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-left: 6px;
+    }
+
+    .tour-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tour-select {
+      padding: 4px 6px;
+      font-size: 11.5px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 140px;
+    }
+
+    .tour-progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .tour-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #dc2626;
+      transition: width 0.3s ease;
+    }
+
+    .tour-tip-banner {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Speakable sentence hover and active state */
+    .speakable-sentence {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 1px 2px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .speakable-sentence:hover {
+      background-color: #fef9c3;
+      box-shadow: 0 0 0 1px #fde047;
+    }
+
+    .speakable-sentence.speaking-active, .speaking-active {
+      background-color: #fef08a !important;
+      color: #020617 !important;
+      box-shadow: 0 0 0 2px #eab308 !important;
+      border-radius: 3px;
+    }
+
 
     .badge-police {
       background: var(--accent-red);
@@ -92,9 +288,6 @@
       overflow-x: auto;
       padding: 0 20px;
       gap: 4px;
-      position: sticky;
-      top: 67px;
-      z-index: 90;
     }
 
     .day-btn {
@@ -437,32 +630,77 @@
   </div>
 
 
-  <!-- Top Police Bar -->
-  <header>
-    <div class="header-title">
-      <div>
-        <span class="badge-police">VIZAG POLICE // HOMICIDE</span>
-        <span class="badge-dossier">CASE DOSSIER</span>
+  <div class="sticky-header-container">
+    <!-- Top Police Bar -->
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div class="header-title">
+          <div>
+            <span class="badge-police">VIZAG POLICE // HOMICIDE</span>
+            <span class="badge-dossier">CASE DOSSIER</span>
+          </div>
+          <h1>THE GITAM UNIVERSITY MURDER // CASE FILE #VIZ-309</h1>
+        </div>
+
+        <div class="header-meta">
+          LOCATION: VISAKHAPATNAM (VIZAG)<br>
+          STATUS: ACTIVE HOMICIDE DOSSIER
+        </div>
       </div>
-      <h1>THE GITAM UNIVERSITY MURDER // CASE FILE #VIZ-309</h1>
-    </div>
 
-    <div class="header-meta">
-      LOCATION: VISAKHAPATNAM (VIZAG)<br>
-      STATUS: ACTIVE HOMICIDE DOSSIER
-    </div>
-  </header>
+      <!-- Case Audio Tour Header Player -->
+      <div class="audio-tour-panel" id="caseAudioPlayer">
+        <div class="tour-status-row">
+          <div class="tour-indicator-group">
+            <span class="tour-pulse-dot" id="tourPulse"></span>
+            <span class="tour-badge">CASE AUDIOBOOK</span>
+            <span id="tourCurrentStatus" class="tour-status-text">Case Overview Audio Ready (Click Play to listen)</span>
+          </div>
 
-  <!-- Navigation Bar -->
-  <nav class="day-tabs">
-    <button class="day-btn active" onclick="switchTab('map')">🗺️ VIZAG CITY & GITAM MAP</button>
-    <button class="day-btn" onclick="switchTab('day1')">🗓️ DAY 1: CASE BRIEFING</button>
-    <button class="day-btn" onclick="switchTab('day2')">🗓️ DAY 2: AUTOPSY & TOLL TIMELINE</button>
-    <button class="day-btn" onclick="switchTab('day3')">🗓️ DAY 3: THE 5 HIDDEN CLUES</button>
-    <button class="day-btn" onclick="switchTab('day4')">🎙️ DAY 4: INTERROGATION ROOM</button>
-    <button class="day-btn" onclick="switchTab('notes')" style="color: var(--accent-pink);">📝 DETECTIVE'S NOTEBOOK</button>
-    <button class="day-btn" onclick="switchTab('chargesheet')" style="color: var(--accent-red);">⚖️ FILE FINAL CHARGESHEET</button>
-  </nav>
+          <div class="tour-controls-group">
+            <button id="btnTourPlay" class="tour-btn tour-btn-play" onclick="toggleCaseAudioTour()">
+              ▶ Play Full Case (All Pages)
+            </button>
+            <button id="btnTourPrev" class="tour-btn tour-btn-nav" onclick="navAudioTour(-1)" title="Previous section" disabled>⏮ Prev</button>
+            <button id="btnTourNext" class="tour-btn tour-btn-nav" onclick="navAudioTour(1)" title="Next section" disabled>Next ⏭</button>
+            <button id="btnTourStop" class="tour-btn tour-btn-stop" onclick="stopCaseAudioTour()" title="Stop audio tour" style="display: none;">⏹ Stop</button>
+            
+            <div class="tour-settings">
+              <label for="tourVoiceSelect" class="tour-label">Voice:</label>
+              <select id="tourVoiceSelect" class="tour-select" onchange="changeTourVoice(this.value)"></select>
+
+              <label for="tourRateSelect" class="tour-label">Speed:</label>
+              <select id="tourRateSelect" class="tour-select" onchange="changeTourRate(this.value)">
+                <option value="0.85">0.85x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.15">1.15x</option>
+                <option value="1.3">1.3x</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-progress-bar-wrap" id="tourProgressWrap" style="display: none;">
+          <div class="tour-progress-bar" id="tourProgressBar"></div>
+        </div>
+
+        <div class="tour-tip-banner">
+          <span>💡 <strong>Audio Narration:</strong> Click <em>any sentence or line</em> anywhere across the case to hear it read aloud immediately!</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="day-tabs">
+      <button class="day-btn active" onclick="switchTab('map')">🗺️ VIZAG CITY & GITAM MAP</button>
+      <button class="day-btn" onclick="switchTab('day1')">🗓️ DAY 1: CASE BRIEFING</button>
+      <button class="day-btn" onclick="switchTab('day2')">🗓️ DAY 2: AUTOPSY & TOLL TIMELINE</button>
+      <button class="day-btn" onclick="switchTab('day3')">🗓️ DAY 3: THE 5 HIDDEN CLUES</button>
+      <button class="day-btn" onclick="switchTab('day4')">🎙️ DAY 4: INTERROGATION ROOM</button>
+      <button class="day-btn" onclick="switchTab('notes')" style="color: var(--accent-pink);">📝 DETECTIVE'S NOTEBOOK</button>
+      <button class="day-btn" onclick="switchTab('chargesheet')" style="color: var(--accent-red);">⚖️ FILE FINAL CHARGESHEET</button>
+    </nav>
+  </div>
 
   <!-- Main Container -->
   <main>
@@ -1023,6 +1261,7 @@
 
     function selectMapPoint(key) {
       const pt = mapPoints[key];
+      setTimeout(initSpeakableSentences, 60);
       document.getElementById('map-intel-box').innerHTML = `
         <strong style="color: #dc2626; font-size: 15px;">${pt.title}:</strong><br>
         <p style="margin-top: 6px;">${pt.desc}</p>
@@ -1037,6 +1276,7 @@
         watch: "CLUE D: Sree Nidhi's Apple Watch logged 280 steps and a pulse jump to 142 BPM at 10:58 PM. She admits she ran across the campus garden and saw Arjun inside the office with Raghav's dead body!",
         complaint: "CLUE E: Reconstructed paper from the shredder: Raghav's signed complaint to the Vizag Police Commissioner against Dr. Ram Prasad for embezzling ₹18.4 Crores, scheduled for 10 AM Monday!"
       };
+      speakSentence(clues[type]);
       alert(clues[type]);
     }
 
@@ -1128,6 +1368,7 @@
         aDiv.innerHTML = aText;
         stream.appendChild(aDiv);
         stream.scrollTop = stream.scrollHeight;
+        setTimeout(initSpeakableSentences, 50);
       }, 200);
     }
 
@@ -1195,8 +1436,589 @@
           </ul>
         `;
       }
+      setTimeout(initSpeakableSentences, 60);
       verdict.scrollIntoView({ behavior: 'smooth' });
     }
+  
+    // =========================================================================
+    // UNIVERSAL VOICE & CASE AUDIOBOOK NARRATION ENGINE (WEB SPEECH API)
+    // =========================================================================
+
+    const caseTourPlaylist = [
+      {
+        sectionTitle: "1. Case File & Incident Overview",
+        sentences: [
+          "Visakhapatnam Police Department. Active Homicide Case File Number VIZ-309: The GITAM University Murder.",
+          "Crime Scene: Executive Suite 501, Innovation Tower, GITAM University, Rushikonda Beach, Visakhapatnam.",
+          "The victim is Raghavendra Varma, age 56, Chief Patron of GITAM and Founder of Varma BioTech, with a net worth of approximately 450 Crore rupees.",
+          "Raghavendra was found collapsed forward across his teakwood desk on Sunday night at 11:45 PM by his executive assistant Kavya Reddy.",
+          "Outside, a severe coastal rainstorm with 55 kilometer per hour winds lashed the Rushikonda coast between 9:15 PM and 11:30 PM."
+        ]
+      },
+      {
+        sectionTitle: "2. Vizag City & GITAM Scene Map",
+        sentences: [
+          "Geographic Overview of the Visakhapatnam jurisdiction.",
+          "The primary crime scene is located at GITAM University directly on Rushikonda Beach along the scenic coastal Beach Road.",
+          "Notice the spatial relationships: Anandapuram Highway Toll Plaza on the NH-16 bypass is located 17 minutes inland from GITAM.",
+          "The MVP Colony 24/7 Apollo Pharmacy is located 8 kilometers south in the city.",
+          "Siripuram is located 6 kilometers inland behind coastal hills.",
+          "And the Dolphin's Nose Lighthouse overlooking Vizag Harbour operates an automated acoustic foghorn during heavy sea storms."
+        ]
+      },
+      {
+        sectionTitle: "3. Day 1 Crime Scene Findings & Suspects",
+        sentences: [
+          "First responders secured Executive Suite 501.",
+          "A copper artisan mug of spiced Kashmiri Kahwa tea was spilled across the Persian carpet beside the desk.",
+          "The concealed wall safe behind the maritime painting was unlocked using PIN 8 0 8, and the master patent folder was missing.",
+          "The sliding glass doors facing the ocean were left four inches unlatched in the storm.",
+          "Four persons of interest were identified on campus.",
+          "First: Sree Nidhi Varma, the victim's estranged wife, staying at the GITAM VIP guest house, fighting over a 120 Crore property settlement.",
+          "Second: Dr. Ram Prasad, Dean of Clinical Research at GIMSR Hospital, who Raghav discovered had embezzled 18.4 Crore rupees of research funds.",
+          "Third: Arjun Rao, Lead Scientist at GITAM Biotech Lab, whose vaccine patent Raghav planned to sell overseas.",
+          "Fourth: Kavya Reddy, Executive Assistant, who brewed the tea water at 10:05 PM and left at 10:36 PM to purchase migraine medication."
+        ]
+      },
+      {
+        sectionTitle: "4. Day 2 Autopsy Report & Toll Timelines",
+        sentences: [
+          "Forensic autopsy performed at King George Hospital, Visakhapatnam, by Dr. Radhakrishna.",
+          "Cause of Death: Acute cardiac arrhythmia and respiratory paralysis triggered by lethal aconitine neurotoxin.",
+          "Aconitine requires exactly 25 to 35 minutes post-ingestion to cause fatal heart collapse.",
+          "Therefore, the lethal dose was swallowed between 10:15 PM and 10:25 PM.",
+          "Aconitine's intense bitterness was masked by blending it into sweet Araku raw forest honey and lavender oil.",
+          "Electronic toll and gate timelines reveal critical movements.",
+          "At 10:15 PM, Dr. Ram Prasad entered Raghav's suite for a heated meeting regarding the audit papers, leaving at 10:26 PM.",
+          "At 10:29 PM, Dr. Ram drove out of GITAM Main Gate in his white Fortuner.",
+          "At 10:46 PM, Dr. Ram's car triggered the Anandapuram Toll FASTag sensor on the NH-16 bypass, but immediately made a U-turn speeding straight back toward GITAM.",
+          "At 10:50 PM, the suite safe was opened and the patent folder removed.",
+          "At 10:56 PM, Kavya Reddy paid for medication at MVP Colony Apollo Pharmacy, verified by electronic register receipt.",
+          "At 11:14 PM, a solitary figure in a dark raincoat was seen slipping through the rear beach fence of GITAM on foot."
+        ]
+      },
+      {
+        sectionTitle: "5. Day 3 The 5 Forensic Clues",
+        sentences: [
+          "Forensic and digital teams recovered five decisive physical clues.",
+          "Clue A: The Araku wild forest honey jar on Raghav's credenza was tested and found contaminated with 15 milligrams of aconitine masked with lavender oil. An empty 5 milliliter medical dropper was recovered from the wastebasket.",
+          "Clue B: Arjun Rao sent a WhatsApp audio message at 10:42 PM claiming he was at his apartment in inland Siripuram. However, acoustic analysis isolates the coastal foghorn of Dolphin's Nose in the background, proving he was parked near GITAM Beach.",
+          "Clue C: The safe logbook signature at 10:50 PM was smudged to the right by the palm of a left-handed writer. Only Arjun Rao is left-handed among all suspects.",
+          "Clue D: Sree Nidhi's Apple Watch recorded 280 steps and a sudden heart rate spike to 142 beats per minute at 10:58 PM. She admitted running across the garden and seeing Arjun standing by the safe with Raghav's dead body.",
+          "Clue E: Reconstructed documents from the office shredder revealed Raghav's signed complaint to the Police Commissioner accusing Dr. Ram Prasad of embezzling 18.4 Crore rupees, scheduled to be handed over Monday morning."
+        ]
+      },
+      {
+        sectionTitle: "6. Day 4 Interrogation Room Transcripts",
+        sentences: [
+          "Suspect cross-examinations conducted at Vizag Central Crime Station.",
+          "Dr. Ram Prasad broke down during questioning: He admitted arguing with Raghav until 10:25 PM. He panicked, fled toward Anandapuram, but realized the paper audit folder was still on the credenza. He turned back at 10:46 PM to steal the files, but fled when Kavya screamed.",
+          "Arjun Rao confessed under interrogation: He admitted he snuck into Suite 501 at 10:50 PM to recover his patent. But he insisted Raghav was already cold and dead when he arrived, proving the poison had been administered earlier.",
+          "Sree Nidhi confirmed she witnessed Arjun inside the office at 11:00 PM and ran back to her guest room terrified.",
+          "Kavya Reddy confirmed she served unsweetened tea water at 10:05 PM, and that Raghav always added his own honey from the credenza jar."
+        ]
+      },
+      {
+        sectionTitle: "7. Case Deductions & Conviction Evidence",
+        sentences: [
+          "Here is the complete sequence of events that nails the killer.",
+          "The Murderer: Dr. Ram Prasad faced immediate ruin and prison for embezzling 18.4 Crore rupees. Knowing Raghav always sweetened his Kahwa with Araku raw forest honey, Dr. Ram used his doctor's dropper to spike the honey jar during their heated 10:20 PM argument.",
+          "Raghav sweetened and drank his tea around 10:25 PM. Following aconitine's lethal 25 to 35 minute window, fatal heart collapse occurred between 10:50 PM and 10:55 PM.",
+          "Arjun Rao's theft of the patent at 10:50 PM and Sree Nidhi's observation at 10:58 PM were independent events.",
+          "Dr. Ram's claim of having driven home is completely demolished by his FASTag U-turn at Anandapuram Toll at 10:46 PM and his return via the beach fence at 11:14 PM."
+        ]
+      },
+      {
+        sectionTitle: "8. Filing the Final Chargesheet",
+        sentences: [
+          "To close Case VIZ-309 with a 100% conviction from the Vizag Public Prosecutor:",
+          "Select Dr. Ram Prasad as the accused.",
+          "Select the spiked Araku wild forest honey tea as the delivery method.",
+          "Select 10:20 PM to 10:25 PM as the time of ingestion.",
+          "Cite the Anandapuram Toll FASTag U-turn at 10:46 PM as the decisive proof that breaks his alibi.",
+          "And explain the secondary theft by Arjun Rao and observation by Sree Nidhi as independent sub-plots.",
+          "Submit the chargesheet to secure justice."
+        ]
+      }
+    ];
+
+    // Total sentences across tour playlist for progress calculation
+    const totalTourSentences = caseTourPlaylist.reduce((acc, sec) => acc + sec.sentences.length, 0);
+
+    const tourState = {
+      isPlaying: false,
+      isPaused: false,
+      sectionIdx: 0,
+      sentenceIdx: 0
+    };
+
+    let speechVoices = [];
+    let selectedVoice = null;
+    let selectedRate = parseFloat(localStorage.getItem('cases_selected_rate')) || 1.0;
+    let activeSentenceElement = null;
+    window.activeTourUtterance = null;
+    window.activeSentenceUtterance = null;
+
+    // Clean text for speech synthesis
+    function cleanSpeechText(text) {
+      if (!text) return '';
+      return text
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/[🗺️🗓️🎙️📝⚖️🚂★•❓🎉❌💡👥🧪🚗🔎📖]/g, '')
+        .replace(/₹([\d.]+)\s*Crores?/gi, '$1 crore rupees')
+        .replace(/₹([\d.]+)\s*Crore/gi, '$1 crore rupees')
+        .replace(/BPM/g, 'beats per minute')
+        .replace(/FIR/g, 'F-I-R')
+        .replace(/GIMSR/g, 'G-I-M-S-R')
+        .replace(/KGH/g, 'K-G-H')
+        .replace(/NH-16/g, 'National Highway 16')
+        .replace(/TTE/g, 'T-T-E')
+        .replace(/CCTV/g, 'C-C-T-V')
+        .replace(/CMD/g, 'C-M-D')
+        .replace(/#VIZ-(\d+)/gi, 'Vizag $1')
+        .replace(/#(\d{3})/g, (m, p1) => p1.split('').join(' '))
+        .replace(/(\d{1,2}):(\d{2})\s*(AM|PM)/gi, '$1:$2 $3')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Abbreviation-safe sentence splitter
+    function splitSafeSentences(text) {
+      if (!text || typeof text !== 'string') return [];
+      const protectedText = text
+        .replace(/\b(Dr|Mr|Mrs|Ms|Prof|CMD|FIR|No|approx|vs|vol|dept|etc)\./gi, '$1{{DOT}}')
+        .replace(/(\d+)\.(\d+)/g, '$1{{DOT}}$2')
+        .replace(/\b(AM|PM)\.(?!\s+[A-Z"'\“])/gi, '$1{{DOT}}');
+      
+      const rawSentences = protectedText.split(/(?<=[.!?])\s+(?=[A-Z0-9"'\“•★-])/);
+      
+      return rawSentences
+        .map(s => s.replace(/{{DOT}}/g, '.').trim())
+        .filter(s => s.length > 0);
+    }
+
+    // Populate Available Voices
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      speechVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('tourVoiceSelect');
+      if (!select) return;
+
+      select.innerHTML = '';
+      if (!speechVoices || speechVoices.length === 0) {
+        select.innerHTML = '<option value="">Default Voice</option>';
+        return;
+      }
+
+      // Filter and prioritize English voices
+      const englishVoices = speechVoices.filter(v => v.lang.startsWith('en'));
+      const otherVoices = speechVoices.filter(v => !v.lang.startsWith('en'));
+      const voiceList = englishVoices.length > 0 ? englishVoices : speechVoices;
+
+      const savedVoiceName = localStorage.getItem('cases_selected_voice') || '';
+
+      voiceList.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (savedVoiceName && v.name === savedVoiceName) {
+          opt.selected = true;
+          selectedVoice = v;
+        }
+        select.appendChild(opt);
+      });
+
+      // Default fallback if not yet chosen
+      if (!selectedVoice && voiceList.length > 0) {
+        // Prefer natural / google / apple voices
+        const preferred = voiceList.find(v => 
+          /natural|google|samantha|rishi|victoria|daniel/i.test(v.name)
+        ) || voiceList[0];
+        select.value = preferred.name;
+        selectedVoice = preferred;
+      }
+    }
+
+    function changeTourVoice(voiceName) {
+      selectedVoice = speechVoices.find(v => v.name === voiceName) || null;
+      if (selectedVoice) {
+        localStorage.setItem('cases_selected_voice', selectedVoice.name);
+      }
+    }
+
+    function changeTourRate(rateVal) {
+      selectedRate = parseFloat(rateVal) || 1.0;
+      localStorage.setItem('cases_selected_rate', selectedRate);
+      const rateSelect = document.getElementById('tourRateSelect');
+      if (rateSelect) rateSelect.value = selectedRate;
+    }
+
+    // Individual Sentence Narration (Click-to-speak)
+    function speakSentence(rawText, domEl) {
+      if (!('speechSynthesis' in window)) {
+        alert("Web Speech API is not supported in this browser.");
+        return;
+      }
+
+      // If full audio tour is playing, pause the tour cleanly
+      if (tourState.isPlaying) {
+        pauseCaseAudioTour();
+      }
+
+      window.speechSynthesis.cancel();
+
+      if (activeSentenceElement) {
+        activeSentenceElement.classList.remove('speaking-active');
+        activeSentenceElement = null;
+      }
+
+      const text = cleanSpeechText(rawText);
+      if (!text) return;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      window.activeSentenceUtterance = utter;
+
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = selectedRate;
+
+      if (domEl) {
+        activeSentenceElement = domEl;
+        domEl.classList.add('speaking-active');
+      }
+
+      utter.onend = () => {
+        if (activeSentenceElement === domEl && domEl) {
+          domEl.classList.remove('speaking-active');
+          activeSentenceElement = null;
+        }
+        window.activeSentenceUtterance = null;
+      };
+
+      utter.onerror = () => {
+        if (activeSentenceElement === domEl && domEl) {
+          domEl.classList.remove('speaking-active');
+          activeSentenceElement = null;
+        }
+        window.activeSentenceUtterance = null;
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Scan DOM and wrap sentences into clickable spans
+    function initSpeakableSentences() {
+      const selectors = [
+        '.dialogue-box p',
+        '.dossier-paper p',
+        '.dossier-paper li',
+        '.dossier-paper h2',
+        '.clue-title',
+        '.clue-body',
+        '#map-intel-box p',
+        '#map-intel-box li',
+        '#map-intel-box strong',
+        '.log-table td',
+        '.console-history .message',
+        '.verdict-box p',
+        '.verdict-box li',
+        '.card p',
+        '.card li'
+      ];
+
+      const elements = document.querySelectorAll(selectors.join(', '));
+      elements.forEach(el => {
+        if (el.closest('header, nav, #caseAudioPlayer, button, select, textarea, input, svg')) return;
+        if (el.dataset.speakableDone === 'true') return;
+        el.dataset.speakableDone = 'true';
+
+        if (el.children.length === 0) {
+          wrapTextSentences(el);
+        } else {
+          wrapChildNodes(el);
+        }
+      });
+    }
+
+    function wrapTextSentences(element) {
+      const text = element.textContent;
+      if (!text || !text.trim()) return;
+      const sentences = splitSafeSentences(text);
+      if (sentences.length <= 1) {
+        element.classList.add('speakable-sentence');
+        element.title = '🔊 Click to listen';
+        return;
+      }
+      element.innerHTML = '';
+      sentences.forEach((sent, idx) => {
+        const span = document.createElement('span');
+        span.className = 'speakable-sentence';
+        span.title = '🔊 Click to listen';
+        span.textContent = sent + (idx < sentences.length - 1 ? ' ' : '');
+        element.appendChild(span);
+      });
+    }
+
+    function wrapChildNodes(element) {
+      const children = Array.from(element.childNodes);
+      children.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.nodeValue;
+          if (!text || !text.trim()) return;
+          const sentences = splitSafeSentences(text);
+          if (sentences.length === 0) return;
+
+          const frag = document.createDocumentFragment();
+          sentences.forEach((sent, idx) => {
+            const span = document.createElement('span');
+            span.className = 'speakable-sentence';
+            span.title = '🔊 Click to listen';
+            span.textContent = sent + (idx < sentences.length - 1 ? ' ' : '');
+            frag.appendChild(span);
+          });
+          element.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains('speakable-sentence')) {
+          if (!node.closest('button, select, input, textarea, a, svg')) {
+            if (node.children.length === 0) {
+              wrapTextSentences(node);
+            } else {
+              wrapChildNodes(node);
+            }
+          }
+        }
+      });
+    }
+
+    // Delegated click handler for sentence listening
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, select, textarea, a, .map-pin-btn, svg, #caseAudioPlayer, .day-tabs')) return;
+
+      const sentenceSpan = e.target.closest('.speakable-sentence');
+      if (sentenceSpan) {
+        speakSentence(sentenceSpan.textContent, sentenceSpan);
+        return;
+      }
+
+      const textBlock = e.target.closest('p, li, td, h1, h2, h3, h4, .message, .clue-item');
+      if (textBlock && !textBlock.querySelector('.speakable-sentence')) {
+        speakSentence(textBlock.innerText || textBlock.textContent, textBlock);
+      }
+    });
+
+    // =========================================================================
+    // CASE AUDIOBOOK TOUR CONTROLLER (READ FULL CASE OVERVIEW)
+    // =========================================================================
+
+    function toggleCaseAudioTour() {
+      if (!('speechSynthesis' in window)) {
+        alert("Web Speech API is not supported in this browser.");
+        return;
+      }
+      if (tourState.isPlaying) {
+        pauseCaseAudioTour();
+      } else if (tourState.isPaused) {
+        resumeCaseAudioTour();
+      } else {
+        startCaseAudioTour();
+      }
+    }
+
+    function startCaseAudioTour() {
+      tourState.isPlaying = true;
+      tourState.isPaused = false;
+      tourState.sectionIdx = 0;
+      tourState.sentenceIdx = 0;
+
+      const stopBtn = document.getElementById('btnTourStop');
+      const prevBtn = document.getElementById('btnTourPrev');
+      const nextBtn = document.getElementById('btnTourNext');
+      const progWrap = document.getElementById('tourProgressWrap');
+
+      if (stopBtn) stopBtn.style.display = 'inline-flex';
+      if (prevBtn) prevBtn.disabled = false;
+      if (nextBtn) nextBtn.disabled = false;
+      if (progWrap) progWrap.style.display = 'block';
+
+      playCurrentTourSentence();
+    }
+
+    function playCurrentTourSentence() {
+      if (!tourState.isPlaying) return;
+
+      window.speechSynthesis.cancel();
+
+      if (tourState.sectionIdx >= caseTourPlaylist.length) {
+        finishCaseAudioTour();
+        return;
+      }
+
+      const currentSection = caseTourPlaylist[tourState.sectionIdx];
+      const rawSentence = currentSection.sentences[tourState.sentenceIdx];
+      const text = cleanSpeechText(rawSentence);
+
+      // Calculate progress
+      let doneSentences = 0;
+      for (let s = 0; s < tourState.sectionIdx; s++) {
+        doneSentences += caseTourPlaylist[s].sentences.length;
+      }
+      doneSentences += tourState.sentenceIdx + 1;
+      const progressPercent = Math.min(100, Math.round((doneSentences / totalTourSentences) * 100));
+
+      // Update UI
+      const playBtn = document.getElementById('btnTourPlay');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+      const progBar = document.getElementById('tourProgressBar');
+
+      if (playBtn) playBtn.innerHTML = '⏸ Pause Tour';
+      if (pulseDot) pulseDot.classList.add('playing');
+      if (progBar) progBar.style.width = progressPercent + '%';
+      if (statusText) {
+        statusText.innerHTML = `🔊 <strong>${currentSection.sectionTitle}</strong> [${tourState.sentenceIdx + 1}/${currentSection.sentences.length}] (${progressPercent}%)`;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      window.activeTourUtterance = utter;
+
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = selectedRate;
+
+      utter.onend = () => {
+        if (!tourState.isPlaying) return;
+
+        tourState.sentenceIdx++;
+        if (tourState.sentenceIdx >= currentSection.sentences.length) {
+          tourState.sentenceIdx = 0;
+          tourState.sectionIdx++;
+        }
+
+        if (tourState.sectionIdx >= caseTourPlaylist.length) {
+          finishCaseAudioTour();
+        } else {
+          playCurrentTourSentence();
+        }
+      };
+
+      utter.onerror = (err) => {
+        console.warn('Audio tour speech error:', err);
+        if (tourState.isPlaying) {
+          tourState.sentenceIdx++;
+          if (tourState.sentenceIdx >= currentSection.sentences.length) {
+            tourState.sentenceIdx = 0;
+            tourState.sectionIdx++;
+          }
+          if (tourState.sectionIdx < caseTourPlaylist.length) {
+            playCurrentTourSentence();
+          } else {
+            finishCaseAudioTour();
+          }
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function pauseCaseAudioTour() {
+      tourState.isPlaying = false;
+      tourState.isPaused = true;
+      window.speechSynthesis.cancel();
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+
+      if (playBtn) playBtn.innerHTML = '▶ Resume Tour';
+      if (pulseDot) pulseDot.classList.remove('playing');
+      if (statusText) {
+        statusText.innerHTML = `⏸️ <strong>Audiobook Paused:</strong> Section ${tourState.sectionIdx + 1}/${caseTourPlaylist.length} (Click Resume to continue)`;
+      }
+    }
+
+    function resumeCaseAudioTour() {
+      tourState.isPlaying = true;
+      tourState.isPaused = false;
+      playCurrentTourSentence();
+    }
+
+    function stopCaseAudioTour() {
+      tourState.isPlaying = false;
+      tourState.isPaused = false;
+      tourState.sectionIdx = 0;
+      tourState.sentenceIdx = 0;
+      window.speechSynthesis.cancel();
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const stopBtn = document.getElementById('btnTourStop');
+      const prevBtn = document.getElementById('btnTourPrev');
+      const nextBtn = document.getElementById('btnTourNext');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+      const progWrap = document.getElementById('tourProgressWrap');
+      const progBar = document.getElementById('tourProgressBar');
+
+      if (playBtn) playBtn.innerHTML = '▶ Play Full Case (All Pages)';
+      if (stopBtn) stopBtn.style.display = 'none';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (pulseDot) pulseDot.classList.remove('playing');
+      if (progWrap) progWrap.style.display = 'none';
+      if (progBar) progBar.style.width = '0%';
+      if (statusText) statusText.textContent = 'Case Overview Audio Ready (Click Play to listen)';
+    }
+
+    function navAudioTour(direction) {
+      if (!tourState.isPlaying && !tourState.isPaused) return;
+      tourState.sectionIdx = Math.max(0, Math.min(caseTourPlaylist.length - 1, tourState.sectionIdx + direction));
+      tourState.sentenceIdx = 0;
+      if (tourState.isPlaying) {
+        playCurrentTourSentence();
+      } else {
+        const currentSection = caseTourPlaylist[tourState.sectionIdx];
+        const statusText = document.getElementById('tourCurrentStatus');
+        if (statusText) {
+          statusText.innerHTML = `⏸️ <strong>Selected: ${currentSection.sectionTitle}</strong> (Click Resume to play)`;
+        }
+      }
+    }
+
+    function finishCaseAudioTour() {
+      tourState.isPlaying = false;
+      tourState.isPaused = false;
+      tourState.sectionIdx = 0;
+      tourState.sentenceIdx = 0;
+      window.speechSynthesis.cancel();
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const stopBtn = document.getElementById('btnTourStop');
+      const prevBtn = document.getElementById('btnTourPrev');
+      const nextBtn = document.getElementById('btnTourNext');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+      const progBar = document.getElementById('tourProgressBar');
+
+      if (playBtn) playBtn.innerHTML = '▶ Replay Full Case';
+      if (stopBtn) stopBtn.style.display = 'none';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (pulseDot) pulseDot.classList.remove('playing');
+      if (progBar) progBar.style.width = '100%';
+      if (statusText) {
+        statusText.innerHTML = '✅ <strong>Full Case Audiobook Complete!</strong> You can replay or click any line to listen.';
+      }
+    }
+
+    // Initialize voices and speakable sentences on startup
+    window.addEventListener('DOMContentLoaded', () => {
+      populateVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+      initSpeakableSentences();
+    });
+
+    // Re-check voices if DOMContentLoaded already fired
+    populateVoices();
+    initSpeakableSentences();
+
   </script>
 </body>
 </html>

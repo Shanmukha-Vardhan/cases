@@ -32,15 +32,211 @@
     header {
       background: #ffffff;
       border-bottom: 2px solid var(--accent-emerald);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 12px 24px;
+    }
+    /* ==================== SPEECH & AUDIO TOUR STYLES ==================== */
+    .sticky-header-container {
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
     }
+
+    .audio-tour-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-top: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .tour-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tour-indicator-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+    }
+
+    .tour-pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .tour-pulse-dot.playing {
+      background: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.35);
+      animation: pulseTourAnim 1.2s infinite;
+    }
+
+    @keyframes pulseTourAnim {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    .tour-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .tour-status-text {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 480px;
+    }
+
+    .tour-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tour-btn {
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      font-family: var(--font-sans);
+    }
+
+    .tour-btn:hover:not(:disabled) {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .tour-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tour-btn-play {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .tour-btn-play:hover:not(:disabled) {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    .tour-btn-stop {
+      background: #475569;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    .tour-btn-stop:hover {
+      background: #334155;
+    }
+
+    .tour-settings {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-left: 6px;
+    }
+
+    .tour-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tour-select {
+      padding: 4px 6px;
+      font-size: 11.5px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: #ffffff;
+      color: #0f172a;
+      max-width: 140px;
+    }
+
+    .tour-progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .tour-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #059669;
+      transition: width 0.3s ease;
+    }
+
+    .tour-tip-banner {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Speakable sentence hover and active state */
+    .speakable-sentence {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 1px 2px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+    }
+
+    .speakable-sentence:hover {
+      background-color: #fef9c3;
+      box-shadow: 0 0 0 1px #fde047;
+    }
+
+    .speakable-sentence.speaking-active, .speaking-active {
+      background-color: #fef08a !important;
+      color: #020617 !important;
+      box-shadow: 0 0 0 2px #eab308 !important;
+      border-radius: 3px;
+    }
+
 
     .badge-rail {
       background: var(--accent-emerald);
@@ -92,9 +288,6 @@
       overflow-x: auto;
       padding: 0 20px;
       gap: 4px;
-      position: sticky;
-      top: 67px;
-      z-index: 90;
     }
 
     .tab-btn {
@@ -326,31 +519,76 @@
     </div>
   </div>
 
-  <header>
-    <div class="header-title">
-      <div>
-        <span class="badge-rail">SOUTH COAST RAILWAY POLICE</span>
-        <span class="badge-case">CASE #VIZ-410</span>
+  <div class="sticky-header-container">
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div class="header-title">
+          <div>
+            <span class="badge-rail">SOUTH COAST RAILWAY POLICE</span>
+            <span class="badge-case">CASE #VIZ-410</span>
+          </div>
+          <h1 style="font-size: 17px; font-weight: 800; color: #0f172a; margin-top: 3px;">
+            THE ARAKU VISTADOME ENIGMA // THE GHOST IN TUNNEL 22
+          </h1>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: right;">
+          ROUTE: VIZAG ➔ ARAKU VALLEY<br>
+          SCENE: COACH EV-1 (LOCKED TRAIN)
+        </div>
       </div>
-      <h1 style="font-size: 17px; font-weight: 800; color: #0f172a; margin-top: 3px;">
-        THE ARAKU VISTADOME ENIGMA // THE GHOST IN TUNNEL 22
-      </h1>
-    </div>
-    <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: right;">
-      ROUTE: VIZAG ➔ ARAKU VALLEY<br>
-      SCENE: COACH EV-1 (LOCKED TRAIN)
-    </div>
-  </header>
 
-  <nav class="day-tabs">
-    <button class="tab-btn active" onclick="switchTab('trainmap')">🚂 VISTADOME COACH & ROUTE</button>
-    <button class="tab-btn" onclick="switchTab('briefing')">📋 INCIDENT REPORT</button>
-    <button class="tab-btn" onclick="switchTab('timeline')">⏱️ TUNNEL 22 TIMELINE</button>
-    <button class="tab-btn" onclick="switchTab('clues')">🔎 5 FORENSIC CLUES</button>
-    <button class="tab-btn" onclick="switchTab('interrogate')">🎙️ PASSENGER INTERROGATIONS</button>
-    <button class="tab-btn" onclick="switchTab('notes')" style="color: var(--accent-emerald);">📝 DETECTIVE'S NOTEBOOK</button>
-    <button class="tab-btn" onclick="switchTab('chargesheet')" style="color: var(--accent-red);">⚖️ FILE ARREST CHARGESHEET</button>
-  </nav>
+      <!-- Case Audio Tour Header Player -->
+      <div class="audio-tour-panel" id="caseAudioPlayer">
+        <div class="tour-status-row">
+          <div class="tour-indicator-group">
+            <span class="tour-pulse-dot" id="tourPulse"></span>
+            <span class="tour-badge">CASE AUDIOBOOK</span>
+            <span id="tourCurrentStatus" class="tour-status-text">Case Overview Audio Ready (Click Play to listen)</span>
+          </div>
+
+          <div class="tour-controls-group">
+            <button id="btnTourPlay" class="tour-btn tour-btn-play" onclick="toggleCaseAudioTour()">
+              ▶ Play Full Case (All Pages)
+            </button>
+            <button id="btnTourPrev" class="tour-btn tour-btn-nav" onclick="navAudioTour(-1)" title="Previous section" disabled>⏮ Prev</button>
+            <button id="btnTourNext" class="tour-btn tour-btn-nav" onclick="navAudioTour(1)" title="Next section" disabled>Next ⏭</button>
+            <button id="btnTourStop" class="tour-btn tour-btn-stop" onclick="stopCaseAudioTour()" title="Stop audio tour" style="display: none;">⏹ Stop</button>
+            
+            <div class="tour-settings">
+              <label for="tourVoiceSelect" class="tour-label">Voice:</label>
+              <select id="tourVoiceSelect" class="tour-select" onchange="changeTourVoice(this.value)"></select>
+
+              <label for="tourRateSelect" class="tour-label">Speed:</label>
+              <select id="tourRateSelect" class="tour-select" onchange="changeTourRate(this.value)">
+                <option value="0.85">0.85x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.15">1.15x</option>
+                <option value="1.3">1.3x</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-progress-bar-wrap" id="tourProgressWrap" style="display: none;">
+          <div class="tour-progress-bar" id="tourProgressBar"></div>
+        </div>
+
+        <div class="tour-tip-banner">
+          <span>💡 <strong>Audio Narration:</strong> Click <em>any sentence or line</em> anywhere across the train dossier to hear it read aloud immediately!</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="day-tabs">
+      <button class="tab-btn active" onclick="switchTab('trainmap')">🚂 VISTADOME COACH & ROUTE</button>
+      <button class="tab-btn" onclick="switchTab('briefing')">📋 INCIDENT REPORT</button>
+      <button class="tab-btn" onclick="switchTab('timeline')">⏱️ TUNNEL 22 TIMELINE</button>
+      <button class="tab-btn" onclick="switchTab('clues')">🔎 5 FORENSIC CLUES</button>
+      <button class="tab-btn" onclick="switchTab('interrogate')">🎙️ PASSENGER INTERROGATIONS</button>
+      <button class="tab-btn" onclick="switchTab('notes')" style="color: var(--accent-emerald);">📝 DETECTIVE'S NOTEBOOK</button>
+      <button class="tab-btn" onclick="switchTab('chargesheet')" style="color: var(--accent-red);">⚖️ FILE ARREST CHARGESHEET</button>
+    </nav>
+  </div>
 
   <main>
 
@@ -796,6 +1034,7 @@
 
     function selectSeat(key) {
       const data = seatData[key];
+      setTimeout(initSpeakableSentences, 60);
       document.getElementById('seat-intel').innerHTML = `
         <strong style="color: var(--accent-emerald); font-size: 15px;">${data.title}:</strong><br>
         <p style="margin-top: 6px;">${data.desc}</p>
@@ -810,6 +1049,7 @@
         emerald: "CLUE 4: The 120-carat Kalinga Emerald in the thermos had Meera Sen's clear right thumbprint on the screw-cap!",
         breaker: "CLUE 5: The electrical breaker was wedged open with a coffee stirrer carrying Meera Sen's crimson lipstick shade!"
       };
+      speakSentence(clues[type]);
       alert(clues[type]);
     }
 
@@ -908,6 +1148,7 @@
         aDiv.innerHTML = aText;
         stream.appendChild(aDiv);
         stream.scrollTop = stream.scrollHeight;
+        setTimeout(initSpeakableSentences, 50);
       }, 200);
     }
 
@@ -971,8 +1212,550 @@
           </ul>
         `;
       }
+      setTimeout(initSpeakableSentences, 60);
       verdict.scrollIntoView({ behavior: 'smooth' });
     }
+  
+    // =========================================================================
+    // CASE #2 UNIVERSAL VOICE & AUDIOBOOK NARRATION ENGINE (WEB SPEECH API)
+    // =========================================================================
+
+    const caseTourPlaylist = [
+      {
+        sectionTitle: "1. Case File & Incident Overview",
+        sentences: [
+          "Railway Police Force and Vizag Crime Branch. Case File Number VIZ-410: The Araku Vistadome Enigma.",
+          "Location: East Coast Railway Train Number 18551, traveling from Visakhapatnam Junction into the Araku Valley.",
+          "Crime Scene: Luxury Vistadome Coach EV-1, inside Tunnel 22 between Tyda and Borra Caves in the Eastern Ghats.",
+          "The victim is billionaire coffee and mining tycoon Bhadri Raju, seated in Seat 14.",
+          "The murder occurred during a 3 minute and 40 second blackout inside the 2,750-meter-long mountain tunnel."
+        ]
+      },
+      {
+        sectionTitle: "2. Vistadome Coach Layout & Mountain Route",
+        sentences: [
+          "Geographic Overview of the Kirandul Passenger Line.",
+          "The railway line ascends through 84 bridges and 58 tunnels across the Eastern Ghats.",
+          "Tunnel 22 is the longest tunnel on the route. Both vestibule exit doors of Coach EV-1 were locked from the inside by Train Ticket Examiner Surya Prakash.",
+          "Bhadri Raju occupied Seat 14 beside the observation window. Seated adjacent was Meera Sen at Seat 13, Vikram Varma across the aisle at Seat 12, and Dr. Lavanya Chari behind at Seat 15.",
+          "At the rear of the coach is the observation lounge, the auxiliary circuit breaker panel, and the passenger water dispenser."
+        ]
+      },
+      {
+        sectionTitle: "3. Day 1 Crime Scene Incident Briefing",
+        sentences: [
+          "At 8:42 AM, Train 18551 entered Tunnel 22. Immediately upon entering, the coach lights extinguished due to an auxiliary breaker trip.",
+          "For exactly 3 minutes and 40 seconds, the coach was plunged into complete darkness.",
+          "When the train emerged into sunlight at 8:45:40 AM over the Ananthagiri Gorge bridge, Bhadri Raju was found dead in Seat 14.",
+          "He had suffered a single fatal stab wound to the heart with an antique Araku tribal dagger.",
+          "His titanium briefcase had been unlocked, and the legendary 120-carat Kalinga Emerald, valued at 30 Crore rupees, was missing."
+        ]
+      },
+      {
+        sectionTitle: "4. Day 2 Forensics & Railway Conductor Log",
+        sentences: [
+          "Forensic examination conducted at Tyda Railway Medical Post.",
+          "Cause of death: Direct ventricular penetration from a 6-inch stiletto blade, causing near-instantaneous death.",
+          "The attack was delivered from the narrow 14-inch window gap between the seat and outer wall.",
+          "Only a person with a slender frame under 55 kilograms could squeeze through that gap. Heavyweight suspect Vikram Varma, weighing 95 kilograms, could not physically fit.",
+          "Conductor Kishore Naidu reported that while moving along the dark aisle at 8:44 AM near Seat 8, a heavy passenger collided into him in panic."
+        ]
+      },
+      {
+        sectionTitle: "5. Day 3 The 5 Forensic Clues",
+        sentences: [
+          "Five critical physical clues were recovered from Coach EV-1.",
+          "Clue 1: The tribal dagger was thrust from the 14-inch window gap, confirming a slender attacker under 55 kilograms.",
+          "Clue 2: Luminescent cave moss spores from Tunnel 22 were found on the floorboard and matched residue on Meera Sen's silk shawl hem.",
+          "Clue 3: Dr. Lavanya's audio recording captured a female voice softly counting strides in Telugu from the rear lounge to Seat 14 in the dark.",
+          "Clue 4: An airtight thermos submerged in the rear observation lounge chilled water dispenser was recovered, containing the stolen 120-carat Kalinga Emerald. Meera Sen's clear right thumbprint was identified on the screw-cap.",
+          "Clue 5: The auxiliary electrical circuit breaker was wedged open with a plastic coffee stirrer bearing Meera Sen's distinctive crimson lipstick shade."
+        ]
+      },
+      {
+        sectionTitle: "6. Day 4 Interrogation Room Transcripts",
+        sentences: [
+          "Interrogations of passengers and railway staff.",
+          "Vikram Varma admitted leaving his seat during the blackout to snatch back forged land papers from his uncle's coat, but collided with the conductor and discovered his uncle was already dead.",
+          "Dr. Lavanya revealed her audio recorder was running to document environmental violations, capturing the stride counting in the dark.",
+          "Ticket Examiner Surya Prakash confirmed both vestibule doors were locked with his brass key at 8:40 AM, proving the killer was trapped inside Coach EV-1.",
+          "Meera Sen claimed she never left Seat 13, but was struck silent when confronted with her crimson lipstick on the breaker stirrer and her thumbprint on the submerged emerald thermos."
+        ]
+      },
+      {
+        sectionTitle: "7. Case Deductions & Conviction Path",
+        sentences: [
+          "The mystery in Tunnel 22 is completely unraveled.",
+          "Meera Sen premeditated the robbery and murder. Before entering Tunnel 22, she visited the rear lounge and wedged the auxiliary breaker open with a coffee stirrer to cause the blackout.",
+          "Knowing the layout, she counted her strides in the pitch dark, squeezed into the 14-inch window gap, executed Bhadri Raju, unlocked the briefcase with code 9 1 4, and submerged the emerald inside the water dispenser thermos.",
+          "Vikram Varma's attempted theft of the land papers was an independent crime committed after Bhadri Raju was already slain.",
+          "Meera Sen fits every physical, forensic, and chemical piece of evidence."
+        ]
+      },
+      {
+        sectionTitle: "8. Filing the Arrest Warrant",
+        sentences: [
+          "To obtain the final arrest warrant from the Railway Magistrate:",
+          "Select Meera Sen as the accused perpetrator.",
+          "Identify the breaker sabotage and window gap infiltration as the murder method.",
+          "Present the recovered Kalinga Emerald with thumbprint from the water dispenser thermos as the decisive physical proof.",
+          "And explain Vikram Varma's aisle collision as an independent secondary act.",
+          "Issue the warrant to close Case VIZ-410."
+        ]
+      }
+    ];
+
+    const totalTourSentences = caseTourPlaylist.reduce((acc, sec) => acc + sec.sentences.length, 0);
+
+    const tourState = {
+      isPlaying: false,
+      isPaused: false,
+      sectionIdx: 0,
+      sentenceIdx: 0
+    };
+
+    let speechVoices = [];
+    let selectedVoice = null;
+    let selectedRate = parseFloat(localStorage.getItem('cases_selected_rate')) || 1.0;
+    let activeSentenceElement = null;
+    window.activeTourUtterance = null;
+    window.activeSentenceUtterance = null;
+
+    function cleanSpeechText(text) {
+      if (!text) return '';
+      return text
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/[🗺️🗓️🎙️📝⚖️🚂★•❓🎉❌💡👥🧪🚗🔎📖]/g, '')
+        .replace(/₹([\d.]+)\s*Crores?/gi, '$1 crore rupees')
+        .replace(/₹([\d.]+)\s*Crore/gi, '$1 crore rupees')
+        .replace(/\bBPM\b/g, 'beats per minute')
+        .replace(/\bFIR\b/g, 'F-I-R')
+        .replace(/\bTTE\b/g, 'T-T-E')
+        .replace(/\bEV-1\b/g, 'E-V-1')
+        .replace(/#VIZ-(\d+)/gi, 'Vizag $1')
+        .replace(/#(\d{3})/g, (m, p1) => p1.split('').join(' '))
+        .replace(/\b(\d{1,2}):(\d{2})(:\d{2})?\s*(AM|PM)\b/gi, '$1:$2 $4')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function splitSafeSentences(text) {
+      if (!text || typeof text !== 'string') return [];
+      const protectedText = text
+        .replace(/\b(Dr|Mr|Mrs|Ms|Prof|CMD|FIR|No|approx|vs|vol|dept|etc)\./gi, '$1{{DOT}}')
+        .replace(/(\d+)\.(\d+)/g, '$1{{DOT}}$2')
+        .replace(/\b(AM|PM)\.(?!\s+[A-Z"'\“])/gi, '$1{{DOT}}');
+      
+      const rawSentences = protectedText.split(/(?<=[.!?])\s+(?=[A-Z0-9"'\“•★-])/);
+      
+      return rawSentences
+        .map(s => s.replace(/{{DOT}}/g, '.').trim())
+        .filter(s => s.length > 0);
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      speechVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('tourVoiceSelect');
+      if (!select) return;
+
+      select.innerHTML = '';
+      if (!speechVoices || speechVoices.length === 0) {
+        select.innerHTML = '<option value="">Default Voice</option>';
+        return;
+      }
+
+      const englishVoices = speechVoices.filter(v => v.lang.startsWith('en'));
+      const voiceList = englishVoices.length > 0 ? englishVoices : speechVoices;
+      const savedVoiceName = localStorage.getItem('cases_selected_voice') || '';
+
+      voiceList.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (savedVoiceName && v.name === savedVoiceName) {
+          opt.selected = true;
+          selectedVoice = v;
+        }
+        select.appendChild(opt);
+      });
+
+      if (!selectedVoice && voiceList.length > 0) {
+        const preferred = voiceList.find(v => 
+          /natural|google|samantha|rishi|victoria|daniel/i.test(v.name)
+        ) || voiceList[0];
+        select.value = preferred.name;
+        selectedVoice = preferred;
+      }
+    }
+
+    function changeTourVoice(voiceName) {
+      selectedVoice = speechVoices.find(v => v.name === voiceName) || null;
+      if (selectedVoice) {
+        localStorage.setItem('cases_selected_voice', selectedVoice.name);
+      }
+    }
+
+    function changeTourRate(rateVal) {
+      selectedRate = parseFloat(rateVal) || 1.0;
+      localStorage.setItem('cases_selected_rate', selectedRate);
+      const rateSelect = document.getElementById('tourRateSelect');
+      if (rateSelect) rateSelect.value = selectedRate;
+    }
+
+    function speakSentence(rawText, domEl) {
+      if (!('speechSynthesis' in window)) {
+        alert("Web Speech API is not supported in this browser.");
+        return;
+      }
+
+      if (tourState.isPlaying) {
+        pauseCaseAudioTour();
+      }
+
+      window.speechSynthesis.cancel();
+
+      if (activeSentenceElement) {
+        activeSentenceElement.classList.remove('speaking-active');
+        activeSentenceElement = null;
+      }
+
+      const text = cleanSpeechText(rawText);
+      if (!text) return;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      window.activeSentenceUtterance = utter;
+
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = selectedRate;
+
+      if (domEl) {
+        activeSentenceElement = domEl;
+        domEl.classList.add('speaking-active');
+      }
+
+      utter.onend = () => {
+        if (activeSentenceElement === domEl && domEl) {
+          domEl.classList.remove('speaking-active');
+          activeSentenceElement = null;
+        }
+        window.activeSentenceUtterance = null;
+      };
+
+      utter.onerror = () => {
+        if (activeSentenceElement === domEl && domEl) {
+          domEl.classList.remove('speaking-active');
+          activeSentenceElement = null;
+        }
+        window.activeSentenceUtterance = null;
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function initSpeakableSentences() {
+      const selectors = [
+        '.dialogue-box p',
+        '.dossier-paper p',
+        '.dossier-paper li',
+        '.dossier-paper h2',
+        '.clue-title',
+        '.clue-body',
+        '#seat-intel p',
+        '#seat-intel strong',
+        '.log-table td',
+        '.console-history .message',
+        '.verdict-box p',
+        '.verdict-box li',
+        '.card p',
+        '.card li'
+      ];
+
+      const elements = document.querySelectorAll(selectors.join(', '));
+      elements.forEach(el => {
+        if (el.closest('header, nav, #caseAudioPlayer, button, select, textarea, input, svg')) return;
+        if (el.dataset.speakableDone === 'true') return;
+        el.dataset.speakableDone = 'true';
+
+        if (el.children.length === 0) {
+          wrapTextSentences(el);
+        } else {
+          wrapChildNodes(el);
+        }
+      });
+    }
+
+    function wrapTextSentences(element) {
+      const text = element.textContent;
+      if (!text || !text.trim()) return;
+      const sentences = splitSafeSentences(text);
+      if (sentences.length <= 1) {
+        element.classList.add('speakable-sentence');
+        element.title = '🔊 Click to listen';
+        return;
+      }
+      element.innerHTML = '';
+      sentences.forEach((sent, idx) => {
+        const span = document.createElement('span');
+        span.className = 'speakable-sentence';
+        span.title = '🔊 Click to listen';
+        span.textContent = sent + (idx < sentences.length - 1 ? ' ' : '');
+        element.appendChild(span);
+      });
+    }
+
+    function wrapChildNodes(element) {
+      const children = Array.from(element.childNodes);
+      children.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.nodeValue;
+          if (!text || !text.trim()) return;
+          const sentences = splitSafeSentences(text);
+          if (sentences.length === 0) return;
+
+          const frag = document.createDocumentFragment();
+          sentences.forEach((sent, idx) => {
+            const span = document.createElement('span');
+            span.className = 'speakable-sentence';
+            span.title = '🔊 Click to listen';
+            span.textContent = sent + (idx < sentences.length - 1 ? ' ' : '');
+            frag.appendChild(span);
+          });
+          element.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains('speakable-sentence')) {
+          if (!node.closest('button, select, input, textarea, a, svg')) {
+            if (node.children.length === 0) {
+              wrapTextSentences(node);
+            } else {
+              wrapChildNodes(node);
+            }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, select, textarea, a, .pin-btn, svg, #caseAudioPlayer, .day-tabs')) return;
+
+      const sentenceSpan = e.target.closest('.speakable-sentence');
+      if (sentenceSpan) {
+        speakSentence(sentenceSpan.textContent, sentenceSpan);
+        return;
+      }
+
+      const textBlock = e.target.closest('p, li, td, h1, h2, h3, h4, .message, .clue-item');
+      if (textBlock && !textBlock.querySelector('.speakable-sentence')) {
+        speakSentence(textBlock.innerText || textBlock.textContent, textBlock);
+      }
+    });
+
+    function toggleCaseAudioTour() {
+      if (!('speechSynthesis' in window)) {
+        alert("Web Speech API is not supported in this browser.");
+        return;
+      }
+      if (tourState.isPlaying) {
+        pauseCaseAudioTour();
+      } else if (tourState.isPaused) {
+        resumeCaseAudioTour();
+      } else {
+        startCaseAudioTour();
+      }
+    }
+
+    function startCaseAudioTour() {
+      tourState.isPlaying = true;
+      tourState.isPaused = false;
+      tourState.sectionIdx = 0;
+      tourState.sentenceIdx = 0;
+
+      const stopBtn = document.getElementById('btnTourStop');
+      const prevBtn = document.getElementById('btnTourPrev');
+      const nextBtn = document.getElementById('btnTourNext');
+      const progWrap = document.getElementById('tourProgressWrap');
+
+      if (stopBtn) stopBtn.style.display = 'inline-flex';
+      if (prevBtn) prevBtn.disabled = false;
+      if (nextBtn) nextBtn.disabled = false;
+      if (progWrap) progWrap.style.display = 'block';
+
+      playCurrentTourSentence();
+    }
+
+    function playCurrentTourSentence() {
+      if (!tourState.isPlaying) return;
+
+      window.speechSynthesis.cancel();
+
+      if (tourState.sectionIdx >= caseTourPlaylist.length) {
+        finishCaseAudioTour();
+        return;
+      }
+
+      const currentSection = caseTourPlaylist[tourState.sectionIdx];
+      const rawSentence = currentSection.sentences[tourState.sentenceIdx];
+      const text = cleanSpeechText(rawSentence);
+
+      let doneSentences = 0;
+      for (let s = 0; s < tourState.sectionIdx; s++) {
+        doneSentences += caseTourPlaylist[s].sentences.length;
+      }
+      doneSentences += tourState.sentenceIdx + 1;
+      const progressPercent = Math.min(100, Math.round((doneSentences / totalTourSentences) * 100));
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+      const progBar = document.getElementById('tourProgressBar');
+
+      if (playBtn) playBtn.innerHTML = '⏸ Pause Tour';
+      if (pulseDot) pulseDot.classList.add('playing');
+      if (progBar) progBar.style.width = progressPercent + '%';
+      if (statusText) {
+        statusText.innerHTML = `🔊 <strong>${currentSection.sectionTitle}</strong> [${tourState.sentenceIdx + 1}/${currentSection.sentences.length}] (${progressPercent}%)`;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      window.activeTourUtterance = utter;
+
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = selectedRate;
+
+      utter.onend = () => {
+        if (!tourState.isPlaying) return;
+
+        tourState.sentenceIdx++;
+        if (tourState.sentenceIdx >= currentSection.sentences.length) {
+          tourState.sentenceIdx = 0;
+          tourState.sectionIdx++;
+        }
+
+        if (tourState.sectionIdx >= caseTourPlaylist.length) {
+          finishCaseAudioTour();
+        } else {
+          playCurrentTourSentence();
+        }
+      };
+
+      utter.onerror = (err) => {
+        console.warn('Audio tour speech error:', err);
+        if (tourState.isPlaying) {
+          tourState.sentenceIdx++;
+          if (tourState.sentenceIdx >= currentSection.sentences.length) {
+            tourState.sentenceIdx = 0;
+            tourState.sectionIdx++;
+          }
+          if (tourState.sectionIdx < caseTourPlaylist.length) {
+            playCurrentTourSentence();
+          } else {
+            finishCaseAudioTour();
+          }
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function pauseCaseAudioTour() {
+      tourState.isPlaying = false;
+      tourState.isPaused = true;
+      window.speechSynthesis.cancel();
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+
+      if (playBtn) playBtn.innerHTML = '▶ Resume Tour';
+      if (pulseDot) pulseDot.classList.remove('playing');
+      if (statusText) {
+        statusText.innerHTML = `⏸️ <strong>Audiobook Paused:</strong> Section ${tourState.sectionIdx + 1}/${caseTourPlaylist.length} (Click Resume to continue)`;
+      }
+    }
+
+    function resumeCaseAudioTour() {
+      tourState.isPlaying = true;
+      tourState.isPaused = false;
+      playCurrentTourSentence();
+    }
+
+    function stopCaseAudioTour() {
+      tourState.isPlaying = false;
+      tourState.isPaused = false;
+      tourState.sectionIdx = 0;
+      tourState.sentenceIdx = 0;
+      window.speechSynthesis.cancel();
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const stopBtn = document.getElementById('btnTourStop');
+      const prevBtn = document.getElementById('btnTourPrev');
+      const nextBtn = document.getElementById('btnTourNext');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+      const progWrap = document.getElementById('tourProgressWrap');
+      const progBar = document.getElementById('tourProgressBar');
+
+      if (playBtn) playBtn.innerHTML = '▶ Play Full Case (All Pages)';
+      if (stopBtn) stopBtn.style.display = 'none';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (pulseDot) pulseDot.classList.remove('playing');
+      if (progWrap) progWrap.style.display = 'none';
+      if (progBar) progBar.style.width = '0%';
+      if (statusText) statusText.textContent = 'Case Overview Audio Ready (Click Play to listen)';
+    }
+
+    function navAudioTour(direction) {
+      if (!tourState.isPlaying && !tourState.isPaused) return;
+      tourState.sectionIdx = Math.max(0, Math.min(caseTourPlaylist.length - 1, tourState.sectionIdx + direction));
+      tourState.sentenceIdx = 0;
+      if (tourState.isPlaying) {
+        playCurrentTourSentence();
+      } else {
+        const currentSection = caseTourPlaylist[tourState.sectionIdx];
+        const statusText = document.getElementById('tourCurrentStatus');
+        if (statusText) {
+          statusText.innerHTML = `⏸️ <strong>Selected: ${currentSection.sectionTitle}</strong> (Click Resume to play)`;
+        }
+      }
+    }
+
+    function finishCaseAudioTour() {
+      tourState.isPlaying = false;
+      tourState.isPaused = false;
+      tourState.sectionIdx = 0;
+      tourState.sentenceIdx = 0;
+      window.speechSynthesis.cancel();
+
+      const playBtn = document.getElementById('btnTourPlay');
+      const stopBtn = document.getElementById('btnTourStop');
+      const prevBtn = document.getElementById('btnTourPrev');
+      const nextBtn = document.getElementById('btnTourNext');
+      const statusText = document.getElementById('tourCurrentStatus');
+      const pulseDot = document.getElementById('tourPulse');
+      const progBar = document.getElementById('tourProgressBar');
+
+      if (playBtn) playBtn.innerHTML = '▶ Replay Full Case';
+      if (stopBtn) stopBtn.style.display = 'none';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (pulseDot) pulseDot.classList.remove('playing');
+      if (progBar) progBar.style.width = '100%';
+      if (statusText) {
+        statusText.innerHTML = '✅ <strong>Full Case Audiobook Complete!</strong> You can replay or click any line to listen.';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+      initSpeakableSentences();
+    });
+
+    populateVoices();
+    initSpeakableSentences();
+
   </script>
 </body>
 </html>
