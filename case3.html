@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASE #VIZ-512: THE KAILASAGIRI CABLE CAR MURDER</title>
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --accent-red: #dc2626;
+      --accent-blue: #1d4ed8;
+      --accent-purple: #7c3aed;
+      --accent-amber: #b45309;
+      --font-mono: 'SF Mono', 'Courier New', Courier, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .case-nav-bar {
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .case-nav-bar a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 8px;
+    }
+    .case-nav-bar a:hover { text-decoration: underline; }
+
+    .sticky-header-container {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid var(--accent-purple);
+      padding: 12px 24px;
+    }
+
+    .badge-police {
+      background: var(--accent-purple);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      font-family: var(--font-mono);
+      display: inline-block;
+    }
+
+    .badge-hard {
+      background: var(--accent-red);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      font-family: var(--font-mono);
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    /* Audio Tour Panel */
+    .audio-tour-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-top: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .tour-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tour-indicator-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 260px;
+    }
+    .tour-pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+      display: inline-block;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .tour-pulse-dot.playing {
+      background: var(--accent-purple);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35);
+      animation: pulseTourAnim 1.2s infinite;
+    }
+    @keyframes pulseTourAnim {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .tour-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .tour-status-text {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 480px;
+    }
+    .tour-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tour-btn {
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .tour-btn:hover:not(:disabled) { background: #f1f5f9; border-color: #94a3b8; }
+    .tour-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tour-btn-play { background: var(--accent-purple); color: #ffffff; border-color: var(--accent-purple); }
+    .tour-btn-play:hover:not(:disabled) { background: #6d28d9; border-color: #6d28d9; }
+    .tour-btn-stop { background: #475569; color: #ffffff; border-color: #475569; }
+    .tour-btn-stop:hover { background: #334155; }
+    .tour-settings { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); margin-left: 6px; }
+    .tour-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .tour-select { padding: 4px 6px; font-size: 11.5px; border: 1px solid var(--border-color); border-radius: 4px; background: #ffffff; color: #0f172a; max-width: 140px; }
+    .tour-progress-bar-wrap { width: 100%; height: 4px; background: #e2e8f0; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+    .tour-progress-bar { height: 100%; width: 0%; background: var(--accent-purple); transition: width 0.3s ease; }
+    .tour-tip-banner { margin-top: 6px; font-size: 11.5px; color: #64748b; display: flex; align-items: center; gap: 6px; }
+
+    .speakable-sentence {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 1px 2px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .speakable-sentence:hover { background-color: #fef9c3; box-shadow: 0 0 0 1px #fde047; }
+    .speakable-sentence.speaking-active, .speaking-active {
+      background-color: #fef08a !important;
+      color: #020617 !important;
+      box-shadow: 0 0 0 2px #eab308 !important;
+      border-radius: 3px;
+    }
+
+    nav.day-tabs {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 20px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--text-main); background: #f1f5f9; }
+    .tab-btn.active { color: var(--accent-purple); border-bottom-color: var(--accent-purple); background: #f5f3ff; }
+
+    main { max-width: 1380px; width: 100%; margin: 0 auto; padding: 24px 20px 60px 20px; }
+    .tab-content { display: none !important; }
+    .tab-content.active { display: block !important; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card-header { border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .card-title { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #0f172a; }
+
+    .dialogue-box {
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      border-left: 5px solid var(--accent-purple);
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      line-height: 1.6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .dossier-paper {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 24px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-family: var(--font-mono);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-red);
+    }
+    .dossier-paper h2 { font-size: 17px; color: #991b1b; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .dossier-paper p, .dossier-paper li { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
+
+    .map-wrapper { background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .ropeway-svg { width: 100%; height: 460px; display: block; border-radius: 6px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .pin-btn { cursor: pointer; transition: all 0.2s; }
+    .pin-btn:hover { transform: scale(1.06); filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25)); }
+
+    .clue-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-purple);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .clue-item:hover { border-color: var(--accent-purple); background: #f8fafc; transform: translateX(4px); }
+    .clue-title { font-weight: 700; font-size: 13.5px; color: #0f172a; margin-bottom: 4px; }
+    .clue-body { font-size: 12.5px; color: #475569; line-height: 1.5; }
+
+    .log-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12.5px; }
+    .log-table th { background: #f1f5f9; color: #0f172a; text-align: left; padding: 10px; border-bottom: 2px solid var(--border-color); font-weight: 700; }
+    .log-table td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; color: #1e293b; }
+    .log-table tr:hover { background: #f8fafc; }
+    .timestamp { color: var(--accent-purple); font-weight: 700; white-space: nowrap; }
+
+    .interrogation-console { background: #ffffff; border: 1px solid var(--border-color); border-radius: 6px; padding: 16px; height: 480px; display: flex; flex-direction: column; }
+    .console-history { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 6px; }
+    .message { padding: 12px 14px; border-radius: 6px; font-size: 13.5px; line-height: 1.5; max-width: 90%; }
+    .msg-investigator { background: #f5f3ff; border-left: 3px solid var(--accent-purple); color: #4c1d95; align-self: flex-end; }
+    .msg-suspect { background: #f1f5f9; border-left: 3px solid #64748b; color: #0f172a; align-self: flex-start; }
+
+    .question-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      color: #0f172a;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .question-btn:hover { background: #f5f3ff; border-color: var(--accent-purple); color: var(--accent-purple); }
+
+    textarea.case-notes { width: 100%; height: 340px; background: #ffffff; border: 1px solid var(--border-color); color: #0f172a; font-family: var(--font-mono); font-size: 13px; padding: 14px; border-radius: 6px; resize: vertical; line-height: 1.6; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-family: var(--font-mono); font-size: 12.5px; color: #0f172a; margin-bottom: 6px; font-weight: 700; }
+    .form-select { width: 100%; padding: 11px; background: #ffffff; border: 1px solid var(--border-color); color: #0f172a; border-radius: 6px; font-size: 13.5px; font-family: var(--font-sans); }
+
+    .btn-submit-warrant { width: 100%; padding: 15px; background: var(--accent-red); color: #ffffff; border: none; border-radius: 6px; font-family: var(--font-mono); font-size: 14px; font-weight: 800; letter-spacing: 1px; cursor: pointer; margin-top: 8px; }
+    .btn-submit-warrant:hover { background: #b91c1c; }
+
+    .verdict-box { margin-top: 22px; padding: 20px; border-radius: 6px; display: none; }
+    .verdict-box.success { background: #ecfdf5; border: 2px solid #059669; color: #064e3b; }
+    .verdict-box.failure { background: #fef2f2; border: 2px solid #dc2626; color: #7f1d1d; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Universal Case Navigation Bar -->
+  <div class="case-nav-bar">
+    <div>SELECT INVESTIGATION CASE:</div>
+    <div>
+      <a href="index.html">📁 CASE #1: THE GITAM UNIVERSITY MURDER</a> |
+      <a href="case2.html">🚂 CASE #2: THE ARAKU VISTADOME ENIGMA</a> |
+      <a href="case3.html" style="color: #c084fc; text-decoration: underline;">🚡 CASE #3: THE KAILASAGIRI CABLE CAR MURDER (HARD)</a>
+    </div>
+  </div>
+
+  <div class="sticky-header-container">
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div class="header-title">
+          <div>
+            <span class="badge-police">VIZAG SPECIAL CRIME BRANCH</span>
+            <span class="badge-hard">CASE #VIZ-512 // HARD DIFFICULTY</span>
+          </div>
+          <h1 style="font-size: 17px; font-weight: 800; color: #0f172a; margin-top: 3px;">
+            THE KAILASAGIRI CABLE CAR MURDER // MID-AIR SUSPENSION
+          </h1>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: right;">
+          LOCATION: KAILASAGIRI HILLTOP ROPEWAY, VIZAG<br>
+          STATUS: LIMITED & TWISTED CLUES
+        </div>
+      </div>
+
+      <!-- Case Audio Tour Header Player -->
+      <div class="audio-tour-panel" id="caseAudioPlayer">
+        <div class="tour-status-row">
+          <div class="tour-indicator-group">
+            <span class="tour-pulse-dot" id="tourPulse"></span>
+            <span class="tour-badge">CASE AUDIOBOOK</span>
+            <span id="tourCurrentStatus" class="tour-status-text">Case Overview Audio Ready (Click Play to listen)</span>
+          </div>
+
+          <div class="tour-controls-group">
+            <button id="btnTourPlay" class="tour-btn tour-btn-play" onclick="toggleCaseAudioTour()">
+              ▶ Play Full Case (All Pages)
+            </button>
+            <button id="btnTourPrev" class="tour-btn tour-btn-nav" onclick="navAudioTour(-1)" title="Previous section" disabled>⏮ Prev</button>
+            <button id="btnTourNext" class="tour-btn tour-btn-nav" onclick="navAudioTour(1)" title="Next section" disabled>Next ⏭</button>
+            <button id="btnTourStop" class="tour-btn tour-btn-stop" onclick="stopCaseAudioTour()" title="Stop audio tour" style="display: none;">⏹ Stop</button>
+            
+            <div class="tour-settings">
+              <label for="tourVoiceSelect" class="tour-label">Voice:</label>
+              <select id="tourVoiceSelect" class="tour-select" onchange="changeTourVoice(this.value)"></select>
+
+              <label for="tourRateSelect" class="tour-label">Speed:</label>
+              <select id="tourRateSelect" class="tour-select" onchange="changeTourRate(this.value)">
+                <option value="0.85">0.85x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.15">1.15x</option>
+                <option value="1.3">1.3x</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-progress-bar-wrap" id="tourProgressWrap" style="display: none;">
+          <div class="tour-progress-bar" id="tourProgressBar"></div>
+        </div>
+
+        <div class="tour-tip-banner">
+          <span>💡 <strong>Audio Narration:</strong> Click <em>any sentence or line</em> anywhere across the case to hear it read aloud immediately!</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="day-tabs">
+      <button class="tab-btn active" onclick="switchTab('ropeway')">🚡 ROPEWAY & CABIN #4</button>
+      <button class="tab-btn" onclick="switchTab('briefing')">📋 INCIDENT REPORT</button>
+      <button class="tab-btn" onclick="switchTab('timeline')">⏱️ 6:08 PM – 6:16 PM LOG</button>
+      <button class="tab-btn" onclick="switchTab('clues')">🔎 THE 4 TWISTED CLUES</button>
+      <button class="tab-btn" onclick="switchTab('interrogate')">🎙️ INTERROGATION ROOM</button>
+      <button class="tab-btn" onclick="switchTab('notes')" style="color: var(--accent-purple);">📝 DETECTIVE'S NOTEBOOK</button>
+      <button class="tab-btn" onclick="switchTab('chargesheet')" style="color: var(--accent-red);">⚖️ FILE FINAL CHARGESHEET</button>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ==================== TAB 0: ROPEWAY & CABIN #4 ==================== -->
+    <div id="tab-ropeway" class="tab-content active">
+      <div class="dialogue-box">
+        <p><strong style="color: var(--accent-purple); font-family: var(--font-mono);">LEAD INVESTIGATOR BRIEFING:</strong> At 6:08 PM on Friday evening, infrastructure tycoon <strong>Vikramaditya Naidu (62)</strong> boarded Ropeway Cabin #4 at the Kailasagiri Lower Station (Tenneti Park) heading up to the Hilltop Station. At 6:12 PM, the ropeway abruptly halted mid-air 120 meters above the rocky slope for 4 minutes. When Cabin #4 docked at the Upper Station at 6:16 PM, Vikramaditya was dead in his seat—with <strong>no blood, no poison in his stomach, and no struggle marks</strong>. Only 4 clues exist, and every single one has a deceptive twist.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="map-wrapper">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <strong style="font-family: var(--font-mono); font-size: 13px;">KAILASAGIRI ROPEWAY ELEVATION & CABIN #4</strong>
+            <span style="font-size: 11px; color: var(--accent-purple); font-weight: bold; font-family: var(--font-mono);">CLICK PINS TO INSPECT</span>
+          </div>
+
+          <svg class="ropeway-svg" viewBox="0 0 720 460">
+            <!-- Sky & Sea Background -->
+            <rect x="0" y="0" width="720" height="460" fill="#f8fafc"/>
+            <path d="M 0,340 Q 220,330 420,380 L 720,420 L 720,460 L 0,460 Z" fill="#e0f2fe"/>
+            <text x="40" y="425" fill="#0284c7" font-size="13" font-family="monospace" font-weight="bold">BAY OF BENGAL (TENNETI PARK COAST)</text>
+
+            <!-- Kailasagiri Hill Slope -->
+            <path d="M 150,460 L 380,250 L 580,110 L 720,110 L 720,460 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <text x="480" y="290" fill="#475569" font-size="12" font-family="monospace" font-weight="bold">KAILASAGIRI HILL (360 FT)</text>
+
+            <!-- Ropeway Cable -->
+            <line x1="110" y1="350" x2="600" y2="100" stroke="#334155" stroke-width="3"/>
+            <line x1="110" y1="360" x2="600" y2="110" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+            <!-- Lower Station -->
+            <g class="pin-btn" onclick="selectPoint('lower')">
+              <rect x="50" y="335" width="120" height="50" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+              <text x="62" y="357" fill="#0369a1" font-size="11" font-family="sans-serif" font-weight="bold">LOWER STATION</text>
+              <text x="62" y="373" fill="#475569" font-size="10" font-family="monospace">6:08 PM Boarding</text>
+            </g>
+
+            <!-- Mid-Air Cabin #4 -->
+            <g class="pin-btn" onclick="selectPoint('cabin4')">
+              <line x1="355" y1="225" x2="355" y2="250" stroke="#334155" stroke-width="3"/>
+              <rect x="295" y="250" width="120" height="75" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="315" y="272" fill="#991b1b" font-size="11" font-family="sans-serif" font-weight="bold">★ CABIN #4</text>
+              <text x="307" y="288" fill="#b91c1c" font-size="10" font-family="monospace">HALTED 6:12–6:16 PM</text>
+              <text x="307" y="304" fill="#475569" font-size="9.5" font-family="sans-serif">Vikram, Rohan, Ananya</text>
+            </g>
+
+            <!-- Upper Station & Control Room -->
+            <g class="pin-btn" onclick="selectPoint('upper')">
+              <rect x="550" y="65" width="140" height="55" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+              <text x="562" y="88" fill="#5b21b6" font-size="11" font-family="sans-serif" font-weight="bold">UPPER STATION</text>
+              <text x="562" y="104" fill="#475569" font-size="10" font-family="monospace">Control Room & Platform</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📋 LOCATION & CABIN INTEL</span>
+          </div>
+          <div id="ropeway-intel" style="font-size: 13.5px; line-height: 1.7; color: #1e293b;">
+            <strong style="color: var(--accent-purple); font-size: 15px;">★ CABIN #4 (Mid-Air Crime Scene):</strong>
+            <p style="margin-top: 6px;">
+              Three people rode inside Cabin #4: <strong>Vikramaditya Naidu</strong> (Victim), his estranged son <strong>Rohan Naidu</strong>, and Chief Auditor <strong>Ananya Rao</strong>.
+            </p>
+            <p style="margin-top: 8px;">
+              At 6:12 PM, the cabin halted mid-air. At 6:16 PM, it reached the Upper Station where <strong>Dr. Meenakshi Iyer</strong> was waiting on the platform and <strong>Karthik Varma</strong> was in the Control Room.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: INCIDENT REPORT ==================== -->
+    <div id="tab-briefing" class="tab-content">
+      <div class="grid-2">
+        <div class="dossier-paper">
+          <h2>VIZAG SPECIAL CRIME BRANCH // FIR #VIZ-512</h2>
+          <p><strong>Victim:</strong> Vikramaditya Naidu (62), Chairman of Vizag Coastal Infrastructure. Had a wireless-enabled cardiac pacemaker implanted 2 years ago.</p>
+          <p><strong>Time of Death:</strong> Between 6:10 PM and 6:16 PM inside Ropeway Cabin #4.</p>
+          <p><strong>Autopsy Summary (KGH Vizag):</strong></p>
+          <ul style="margin-left: 20px;">
+            <li>Zero external wounds, zero blunt trauma, zero needle marks.</li>
+            <li>Toxicology screen: <strong>100% negative</strong> for all poisons, sedatives, or gases.</li>
+            <li>Cause of Death: Sudden total failure of the victim's implanted cardiac pacemaker, causing instant fatal arrhythmia.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">👥 THE 4 SUSPECTS</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="clue-item">
+              <div class="clue-title">1. Rohan Naidu (34) — Estranged Son (Inside Cabin #4)</div>
+              <div class="clue-body">Vikramaditya was cutting Rohan out of his ₹300 Crore will. Rohan wore noise-cancelling headphones and sat directly beside his father.</div>
+            </div>
+            <div class="clue-item">
+              <div class="clue-title">2. Ananya Rao (29) — Chief Financial Auditor (Inside Cabin #4)</div>
+              <div class="clue-body">Carried a large DSLR camera bag, claiming she was photographing the Vizag sunset. She had just uncovered ₹200 Crore in offshore transfers.</div>
+            </div>
+            <div class="clue-item">
+              <div class="clue-title">3. Karthik Varma (45) — Ropeway Operations Manager (Control Room)</div>
+              <div class="clue-body">Manually triggered the emergency halt at 6:12 PM, trapping Cabin #4 in mid-air for 4 minutes.</div>
+            </div>
+            <div class="clue-item">
+              <div class="clue-title">4. Dr. Meenakshi Iyer (51) — Personal Cardiologist (Upper Platform)</div>
+              <div class="clue-body">Managed Vikramaditya's pacemaker settings. Was waiting at the Upper Station platform when Cabin #4 docked at 6:16 PM.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: TIMELINE ==================== -->
+    <div id="tab-timeline" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">⏱️ VERIFIED ELECTRONIC & CCTV TIMELINE</span>
+        </div>
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>LOCATION</th>
+              <th>EVENT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="timestamp">6:08 PM</td>
+              <td>Lower Station</td>
+              <td>Vikramaditya, Rohan, and Ananya board Cabin #4. Vikramaditya is alive and walking normally.</td>
+            </tr>
+            <tr>
+              <td class="timestamp">6:10 PM</td>
+              <td>Cabin #4 (Mid-Air)</td>
+              <td>Lower Station zoom CCTV shows Vikramaditya clutching his chest; Rohan hands him his asthma inhaler.</td>
+            </tr>
+            <tr>
+              <td class="timestamp">6:12 PM</td>
+              <td>Control Room</td>
+              <td>Karthik Varma hits the emergency stop, halting Cabin #4 mid-air for 4 minutes.</td>
+            </tr>
+            <tr>
+              <td class="timestamp">6:14 PM</td>
+              <td>Cabin #4</td>
+              <td>Vikramaditya's luxury mechanical wristwatch stops ticking at exactly 6:14 PM.</td>
+            </tr>
+            <tr>
+              <td class="timestamp">6:16 PM</td>
+              <td>Upper Station</td>
+              <td>Cabin #4 docks. Dr. Meenakshi rushes in and pronounces Vikramaditya dead.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: THE 4 TWISTED CLUES ==================== -->
+    <div id="tab-clues" class="tab-content">
+      <div class="dialogue-box">
+        <p><strong style="color: var(--accent-red); font-family: var(--font-mono);">WARNING — LIMITED & TWISTED CLUES:</strong> You only have 4 forensic clues. Do not take them at face value—each clue has a hidden twist that clears an innocent suspect and exposes the real killer.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔎 THE 4 FORENSIC CLUES (CLICK TO INSPECT)</span>
+        </div>
+
+        <div class="clue-item" onclick="showClue('watch')">
+          <div class="clue-title">CLUE 1: The Stopped Wristwatch (6:14 PM)</div>
+          <div class="clue-body">Vikramaditya's mechanical watch stopped at 6:14 PM with zero cracks on the glass. Lab analysis shows its internal balance wheel was magnetized by a sudden, intense Electromagnetic Pulse (EMP) burst—the exact same burst that fried his pacemaker!</div>
+        </div>
+
+        <div class="clue-item" onclick="showClue('inhaler')">
+          <div class="clue-title">CLUE 2: Rohan's Fingerprints on the Inhaler</div>
+          <div class="clue-body">Rohan's fingerprints are all over the victim's asthma inhaler found on the floor. However, the inhaler contains only standard albuterol—zero poison. Rohan handed it to his father at 6:10 PM when Vikramaditya felt early chest tightness from the initial RF interference.</div>
+        </div>
+
+        <div class="clue-item" onclick="showClue('surge')">
+          <div class="clue-title">CLUE 3: Karthik's Emergency Stop at 6:12 PM</div>
+          <div class="clue-body">Control Room logs show Karthik hit the emergency stop at 6:12 PM—not because of a power failure, but because his console's radio-frequency monitor detected an illegal, high-powered RF/EMP spike coming from inside Cabin #4!</div>
+        </div>
+
+        <div class="clue-item" onclick="showClue('camera')">
+          <div class="clue-title">CLUE 4: Ananya's DSLR Camera Bag</div>
+          <div class="clue-body">Ananya claimed she was taking sunset photos of Tenneti Park during the 8-minute ride. Forensics checked her DSLR camera's SD card: ZERO photos were taken between 6:08 PM and 6:16 PM. Inside her heavy "telephoto lens" casing was a concealed directional EMP emitter!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: INTERROGATION ROOM ==================== -->
+    <div id="tab-interrogate" class="tab-content">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🎙️ SELECT SUSPECT TO QUESTION</span>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+            <button class="tab-btn active" onclick="selectSuspect('rohan')">Rohan Naidu</button>
+            <button class="tab-btn" onclick="selectSuspect('ananya')">Ananya Rao</button>
+            <button class="tab-btn" onclick="selectSuspect('karthik')">Karthik Varma</button>
+            <button class="tab-btn" onclick="selectSuspect('meenakshi')">Dr. Meenakshi</button>
+          </div>
+          <div id="interrogation-questions" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <div class="interrogation-console">
+          <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--accent-purple); font-weight: bold;">
+            VIZAG SPECIAL CRIME BRANCH // TRANSCRIPT
+          </div>
+          <div class="console-history" id="chat-stream">
+            <div class="message msg-suspect">
+              <strong>Suspect:</strong> "I'm ready to answer your questions, Inspector."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: NOTEBOOK ==================== -->
+    <div id="tab-notes" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title" style="color: var(--accent-purple);">📝 DETECTIVE'S NOTEBOOK</span>
+          <span style="font-size: 11px; color: var(--accent-purple); font-family: var(--font-mono); font-weight: bold;">AUTOSAVED</span>
+        </div>
+        <textarea id="case3-notes" class="case-notes" placeholder="Write your deductions here...
+- Why did the mechanical watch stop at 6:14 PM without being smashed?
+- Why did Karthik stop the cable car at 6:12 PM?
+- Who had a directional EMP device disguised as camera gear?"></textarea>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: CHARGESHEET ==================== -->
+    <div id="tab-chargesheet" class="tab-content">
+      <div class="card" style="border: 2px solid var(--accent-red);">
+        <div class="card-header">
+          <span class="card-title" style="color: var(--accent-red);">⚖️ FILE FINAL CHARGESHEET</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">1. Who is the Murderer?</label>
+          <select id="c3-killer" class="form-select">
+            <option value="">-- SELECT SUSPECT --</option>
+            <option value="rohan">Rohan Naidu (Estranged Son)</option>
+            <option value="ananya">Ananya Rao (Chief Financial Auditor)</option>
+            <option value="karthik">Karthik Varma (Ropeway Manager)</option>
+            <option value="meenakshi">Dr. Meenakshi Iyer (Cardiologist)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. Exact Murder Weapon & Method</label>
+          <select id="c3-method" class="form-select">
+            <option value="">-- SELECT METHOD --</option>
+            <option value="inhaler_poison">Poisoned the asthma inhaler with an undetectable toxin.</option>
+            <option value="emp_pacemaker">Used a directional EMP emitter disguised as a DSLR telephoto lens to fry Vikramaditya's cardiac pacemaker at 6:14 PM.</option>
+            <option value="remote_hack">Hacked the pacemaker from the Upper Station platform.</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">3. The Twist That Proves It</label>
+          <select id="c3-twist" class="form-select">
+            <option value="">-- SELECT DECISIVE TWIST --</option>
+            <option value="watch_emp">The EMP burst magnetized and stopped his mechanical watch at 6:14 PM, and Ananya's DSLR SD card had zero photos.</option>
+            <option value="rohan_print">Rohan's fingerprints on the inhaler prove he suffocated his father.</option>
+            <option value="karthik_stop">Karthik stopped the cable car at 6:12 PM to give Dr. Meenakshi a clear line of sight.</option>
+          </select>
+        </div>
+
+        <button class="btn-submit-warrant" onclick="submitCase3Chargesheet()">SUBMIT CHARGESHEET TO PROSECUTOR</button>
+        <div id="verdict-result" class="verdict-box"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const pointData = {
+      lower: {
+        title: "LOWER STATION (TENNETI PARK)",
+        desc: "Vikramaditya, Rohan, and Ananya boarded Cabin #4 at 6:08 PM. CCTV confirms Vikramaditya was healthy."
+      },
+      cabin4: {
+        title: "★ CABIN #4 (MID-AIR CRIME SCENE)",
+        desc: "Halted at 6:12 PM for 4 minutes. Vikramaditya's watch stopped at 6:14 PM. No blood, no poison."
+      },
+      upper: {
+        title: "UPPER STATION & CONTROL ROOM",
+        desc: "Karthik Varma monitored the ropeway console here; Dr. Meenakshi waited on the platform."
+      }
+    };
+
+    function selectPoint(key) {
+      const pt = pointData[key];
+      setTimeout(initSpeakableSentences, 60);
+      document.getElementById('ropeway-intel').innerHTML = `
+        <strong style="color: var(--accent-purple); font-size: 15px;">${pt.title}:</strong><br>
+        <p style="margin-top: 6px;">${pt.desc}</p>
+      `;
+    }
+
+    function showClue(type) {
+      const clues = {
+        watch: "CLUE 1: The watch stopped at 6:14 PM with no cracks. Its balance wheel was magnetized by an intense EMP burst—the same burst that fried his pacemaker.",
+        inhaler: "CLUE 2: Rohan's prints are on the inhaler, but it only held normal albuterol. He handed it to his father at 6:10 PM to help him breathe.",
+        surge: "CLUE 3: Karthik stopped the ride at 6:12 PM because his console detected an illegal RF/EMP spike inside Cabin #4.",
+        camera: "CLUE 4: Ananya's DSLR SD card had ZERO photos from 6:08 PM to 6:16 PM. Her telephoto lens was actually a concealed directional EMP emitter!"
+      };
+      speakSentence(clues[type]);
+      alert(clues[type]);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+      const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick')?.includes(tabId));
+      if (btn) btn.classList.add('active');
+    }
+
+    let currentSuspect = 'rohan';
+    const dialogueData = {
+      rohan: {
+        questions: [
+          {
+            q: "Investigator: 'Why are your fingerprints on your father's inhaler?'",
+            a: "Rohan: 'At 6:10 PM he grabbed his chest and gasped for air. I handed him his inhaler! I had my headphones on after that and didn't see anything when the cabin stopped.'"
+          }
+        ]
+      },
+      ananya: {
+        questions: [
+          {
+            q: "Investigator: 'If you were taking sunset photos, why are there zero photos on your SD card?'",
+            a: "Ananya: (Freezes, clutches camera bag). 'I... I forgot to press the shutter? No, the battery died!'"
+          }
+        ]
+      },
+      karthik: {
+        questions: [
+          {
+            q: "Investigator: 'Why did you halt Cabin #4 at 6:12 PM?'",
+            a: "Karthik: 'My console flashed a massive radio-frequency interference warning coming from Cabin #4. I stopped the ride as a safety protocol!'"
+          }
+        ]
+      },
+      meenakshi: {
+        questions: [
+          {
+            q: "Investigator: 'Could his pacemaker have failed naturally?'",
+            a: "Dr. Meenakshi: 'Impossible. The internal circuitry was completely fried by a localized electromagnetic pulse.'"
+          }
+        ]
+      }
+    };
+
+    function selectSuspect(key) {
+      currentSuspect = key;
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const box = document.getElementById('interrogation-questions');
+      box.innerHTML = '';
+      dialogueData[currentSuspect].questions.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'question-btn';
+        btn.innerHTML = '❓ ' + q.q;
+        btn.onclick = () => askQuestion(q.q, q.a);
+        box.appendChild(btn);
+      });
+    }
+
+    function askQuestion(qText, aText) {
+      const stream = document.getElementById('chat-stream');
+      const qDiv = document.createElement('div');
+      qDiv.className = 'message msg-investigator';
+      qDiv.innerHTML = qText;
+      stream.appendChild(qDiv);
+      setTimeout(() => {
+        const aDiv = document.createElement('div');
+        aDiv.className = 'message msg-suspect';
+        aDiv.innerHTML = aText;
+        stream.appendChild(aDiv);
+        stream.scrollTop = stream.scrollHeight;
+        setTimeout(initSpeakableSentences, 50);
+      }, 200);
+    }
+
+    const noteArea = document.getElementById('case3-notes');
+    noteArea.value = localStorage.getItem('case3_notes') || '';
+    noteArea.addEventListener('input', () => localStorage.setItem('case3_notes', noteArea.value));
+    renderQuestions();
+
+    function submitCase3Chargesheet() {
+      const killer = document.getElementById('c3-killer').value;
+      const method = document.getElementById('c3-method').value;
+      const twist = document.getElementById('c3-twist').value;
+      const verdict = document.getElementById('verdict-result');
+      verdict.style.display = 'block';
+
+      if (killer === 'ananya' && method === 'emp_pacemaker' && twist === 'watch_emp') {
+        verdict.className = 'verdict-box success';
+        verdict.innerHTML = `
+          <h2 style="font-family: var(--font-mono); font-size: 18px; margin-bottom: 10px;">
+            🎉 MASTERFUL DEDUCTION! CASE #VIZ-512 SOLVED!
+          </h2>
+          <p style="font-size: 14px; line-height: 1.6;">
+            You saw through every twisted clue! Ananya Rao used a directional EMP emitter disguised as a DSLR telephoto lens to fry Vikramaditya's pacemaker at 6:14 PM, which also magnetized his mechanical watch. Rohan's inhaler prints and Karthik's emergency stop were both innocent reactions to the attack!
+          </p>
+        `;
+      } else {
+        verdict.className = 'verdict-box failure';
+        verdict.innerHTML = `
+          <h2 style="font-family: var(--font-mono); font-size: 18px; margin-bottom: 10px;">
+            ❌ CHARGESHEET REJECTED
+          </h2>
+          <p style="font-size: 13px;">Re-examine the 4 twisted clues carefully. Look at why the watch stopped at 6:14 PM and why Ananya's SD card was empty.</p>
+        `;
+      }
+      setTimeout(initSpeakableSentences, 60);
+      verdict.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // CASE #3 VOICE & AUDIOBOOK NARRATION ENGINE
+    // =========================================================================
+    const caseTourPlaylist = [
+      {
+        sectionTitle: "1. Case #VIZ-512 Overview",
+        sentences: [
+          "Vizag Special Crime Branch. Case File Number VIZ-512: The Kailasagiri Cable Car Murder.",
+          "At 6:08 PM, infrastructure tycoon Vikramaditya Naidu boarded Ropeway Cabin 4 with his son Rohan and auditor Ananya Rao.",
+          "At 6:12 PM, the cable car halted mid-air for 4 minutes. At 6:16 PM, Vikramaditya was found dead with no blood, no poison, and no struggle marks."
+        ]
+      },
+      {
+        sectionTitle: "2. The 4 Twisted Clues",
+        sentences: [
+          "Clue 1: His mechanical watch stopped at 6:14 PM with no cracks, magnetized by an EMP burst that also fried his pacemaker.",
+          "Clue 2: Rohan's fingerprints were on the inhaler, but it held only normal albuterol—he handed it to his father at 6:10 PM to help him breathe.",
+          "Clue 3: Karthik stopped the ride at 6:12 PM because his console detected an illegal RF spike inside Cabin 4.",
+          "Clue 4: Ananya's DSLR SD card had zero photos. Her heavy telephoto lens was actually a concealed directional EMP emitter."
+        ]
+      }
+    ];
+
+    const totalTourSentences = caseTourPlaylist.reduce((acc, sec) => acc + sec.sentences.length, 0);
+    const tourState = { isPlaying: false, isPaused: false, sectionIdx: 0, sentenceIdx: 0 };
+    let speechVoices = [];
+    let selectedVoice = null;
+    let selectedRate = parseFloat(localStorage.getItem('cases_selected_rate')) || 1.0;
+    let activeSentenceElement = null;
+
+    function cleanSpeechText(text) {
+      if (!text) return '';
+      return text.replace(/<[^>]+>/g, ' ').replace(/[🗺️🗓️🎙️📝⚖️🚂🚡★•❓🎉❌💡👥🧪🚗🔎📖]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function splitSafeSentences(text) {
+      if (!text || typeof text !== 'string') return [];
+      const protectedText = text
+        .replace(/\b(Dr|Mr|Mrs|Ms|Prof|FIR|No)\./gi, '$1{{DOT}}')
+        .replace(/(\d+)\.(\d+)/g, '$1{{DOT}}$2')
+        .replace(/\b(AM|PM)\.(?!\s+[A-Z"'\“])/gi, '$1{{DOT}}');
+      return protectedText.split(/(?<=[.!?])\s+(?=[A-Z0-9"'\“•★-])/).map(s => s.replace(/{{DOT}}/g, '.').trim()).filter(Boolean);
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      speechVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('tourVoiceSelect');
+      if (!select) return;
+      select.innerHTML = '';
+      const voiceList = speechVoices.filter(v => v.lang.startsWith('en'));
+      const list = voiceList.length ? voiceList : speechVoices;
+      list.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        select.appendChild(opt);
+      });
+      if (list.length) selectedVoice = list[0];
+    }
+
+    function changeTourVoice(name) { selectedVoice = speechVoices.find(v => v.name === name) || null; }
+    function changeTourRate(val) { selectedRate = parseFloat(val) || 1.0; localStorage.setItem('cases_selected_rate', selectedRate); }
+
+    function speakSentence(rawText, domEl) {
+      if (!('speechSynthesis' in window)) return;
+      if (tourState.isPlaying) pauseCaseAudioTour();
+      window.speechSynthesis.cancel();
+      if (activeSentenceElement) activeSentenceElement.classList.remove('speaking-active');
+      const utter = new SpeechSynthesisUtterance(cleanSpeechText(rawText));
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = selectedRate;
+      if (domEl) { activeSentenceElement = domEl; domEl.classList.add('speaking-active'); }
+      utter.onend = () => { if (domEl) domEl.classList.remove('speaking-active'); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function initSpeakableSentences() {
+      const elements = document.querySelectorAll('.dialogue-box p, .dossier-paper p, .dossier-paper li, .clue-title, .clue-body, #ropeway-intel p, .log-table td, .console-history .message, .verdict-box p, .card p');
+      elements.forEach(el => {
+        if (el.closest('header, nav, #caseAudioPlayer, button, select, textarea, input, svg') || el.dataset.speakableDone) return;
+        el.dataset.speakableDone = 'true';
+        const sentences = splitSafeSentences(el.textContent);
+        if (sentences.length <= 1) {
+          el.classList.add('speakable-sentence');
+          return;
+        }
+        el.innerHTML = '';
+        sentences.forEach((s, i) => {
+          const span = document.createElement('span');
+          span.className = 'speakable-sentence';
+          span.textContent = s + (i < sentences.length - 1 ? ' ' : '');
+          el.appendChild(span);
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button, input, select, textarea, a, .pin-btn, svg, #caseAudioPlayer')) return;
+      const span = e.target.closest('.speakable-sentence');
+      if (span) speakSentence(span.textContent, span);
+    });
+
+    function toggleCaseAudioTour() {
+      if (tourState.isPlaying) pauseCaseAudioTour();
+      else if (tourState.isPaused) { tourState.isPlaying = true; tourState.isPaused = false; playCurrentTourSentence(); }
+      else { tourState.isPlaying = true; tourState.isPaused = false; tourState.sectionIdx = 0; tourState.sentenceIdx = 0; document.getElementById('btnTourStop').style.display = 'inline-flex'; document.getElementById('btnTourPrev').disabled = false; document.getElementById('btnTourNext').disabled = false; document.getElementById('tourProgressWrap').style.display = 'block'; playCurrentTourSentence(); }
+    }
+
+    function playCurrentTourSentence() {
+      if (!tourState.isPlaying) return;
+      window.speechSynthesis.cancel();
+      if (tourState.sectionIdx >= caseTourPlaylist.length) { stopCaseAudioTour(); return; }
+      const sec = caseTourPlaylist[tourState.sectionIdx];
+      const utter = new SpeechSynthesisUtterance(cleanSpeechText(sec.sentences[tourState.sentenceIdx]));
+      if (selectedVoice) utter.voice = selectedVoice;
+      utter.rate = selectedRate;
+      document.getElementById('btnTourPlay').innerHTML = '⏸ Pause Tour';
+      document.getElementById('tourPulse').classList.add('playing');
+      document.getElementById('tourCurrentStatus').innerHTML = `🔊 <strong>${sec.sectionTitle}</strong>`;
+      utter.onend = () => {
+        if (!tourState.isPlaying) return;
+        tourState.sentenceIdx++;
+        if (tourState.sentenceIdx >= sec.sentences.length) { tourState.sentenceIdx = 0; tourState.sectionIdx++; }
+        playCurrentTourSentence();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function pauseCaseAudioTour() {
+      tourState.isPlaying = false; tourState.isPaused = true; window.speechSynthesis.cancel();
+      document.getElementById('btnTourPlay').innerHTML = '▶ Resume Tour';
+      document.getElementById('tourPulse').classList.remove('playing');
+    }
+
+    function stopCaseAudioTour() {
+      tourState.isPlaying = false; tourState.isPaused = false; window.speechSynthesis.cancel();
+      document.getElementById('btnTourPlay').innerHTML = '▶ Play Full Case (All Pages)';
+      document.getElementById('btnTourStop').style.display = 'none';
+      document.getElementById('tourPulse').classList.remove('playing');
+      document.getElementById('tourCurrentStatus').textContent = 'Case Overview Audio Ready (Click Play to listen)';
+    }
+
+    function navAudioTour(dir) {
+      tourState.sectionIdx = Math.max(0, Math.min(caseTourPlaylist.length - 1, tourState.sectionIdx + dir));
+      tourState.sentenceIdx = 0;
+      if (tourState.isPlaying) playCurrentTourSentence();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { populateVoices(); initSpeakableSentences(); });
+    populateVoices(); initSpeakableSentences();
+  </script>
+</body>
+</html>

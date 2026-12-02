@@ -19,6 +19,12 @@ A collection of fair-play detective murder mystery games set in **Visakhapatnam 
 * **Key Mechanics:** Sealed locked-coach layout, stride-count acoustic clues, narrow 14-inch window gap ergonomics, cave moss traces, and ice flask forensics.
 * **Web Link:** [case2.html](file:///Users/shanmukhavardhan/Dev/cases/case2.html)
 
+### 3. 🚡 Case #VIZ-512: The Kailasagiri Cable Car Murder (Hard Difficulty)
+* **Location:** Kailasagiri Hilltop Ropeway, Cabin #4 (Mid-air over Tenneti Park, Vizag).
+* **The Crime:** Infrastructure tycoon Vikramaditya Naidu dies mid-air during a 4-minute ropeway halt with no blood, no poison, and no struggle marks.
+* **Key Mechanics:** Only 4 limited, twisted clues—an EMP-magnetized wristwatch, innocent inhaler fingerprints, an RF-triggered emergency stop, and an empty DSLR SD card.
+* **Web Link:** [case3.html](file:///Users/shanmukhavardhan/Dev/cases/case3.html)
+
 ---
 
 ## 🎙️ Interactive Voice & Case Audiobook Features
