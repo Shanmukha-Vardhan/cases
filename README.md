@@ -25,6 +25,12 @@ A collection of fair-play detective murder mystery games set in **Visakhapatnam 
 * **Key Mechanics:** Only 4 limited, twisted clues—an EMP-magnetized wristwatch, innocent inhaler fingerprints, an RF-triggered emergency stop, and an empty DSLR SD card.
 * **Web Link:** [case3.html](file:///Users/shanmukhavardhan/Dev/cases/case3.html)
 
+### 4. ⚓ Case #VIZ-618: The INS Kursura Submarine Cipher (Expert Difficulty)
+* **Location:** INS Kursura Submarine Museum, RK Beach, Vizag.
+* **The Crime:** Rear Admiral Devendra Prasad is found dead of hypoxia in Compartment 1 (Torpedo Room) with zero trauma and zero toxins.
+* **Key Mechanics:** Zero spoon-feeding—cross-reference graphite vs. lithium grease, a 9:10 PM periscope floodlight reflection, a welded Aft Hatch, and naval decommissioning code `2702`.
+* **Web Link:** [case4.html](file:///Users/shanmukhavardhan/Dev/cases/case4.html)
+
 ---
 
 ## 🎙️ Interactive Voice & Case Audiobook Features
